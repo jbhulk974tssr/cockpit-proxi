@@ -694,8 +694,8 @@
             </div>
         </div>
         <div class="hud-stats">
-            <div class="stat-pill"><small>Base Trames</small><strong id="statTotal">113</strong></div>
-            <div class="stat-pill"><small>Modèles Expert</small><strong id="statExpert">24</strong></div>
+            <div class="stat-pill"><small>Base Trames</small><strong id="statTotal">131</strong></div>
+            <div class="stat-pill"><small>Modèles Expert</small><strong id="statExpert">25</strong></div>
             <div class="stat-pill"><small>Copies Session</small><strong id="statCopies">0</strong></div>
             <div class="stat-pill"><small>Mode Horaire</small><strong id="statMode">Auto</strong></div>
         </div>
@@ -1472,7 +1472,7 @@
                 cat: "7. 💳 Facturation, Litiges, Retours Matériel & Résiliation",
                 title: "⭐ [Expert] ODR Frais de résiliation ancien FAI (100€) & Frais mise en service",
                 expert: true,
-                text: `Voici les modalités officielles concernant vos demandes de remboursement :\n\n1. Frais de résiliation de votre ancien opérateur internet (jusqu'à 100 € sur Freebox / 50 € sur Box 5G) :\n   * La demande s'effectue uniquement par courrier postal dans les 2 mois suivant l'activation de votre ligne (la facture de l'ancien opérateur doit être aux mêmes nom, prénom et adresse).\n   * Joignez la copie de la facture de clôture de votre ancien opérateur mentionnant les frais de résiliation ainsi que la copie de votre e-mail de confirmation de commande Freebox (ou un courrier précisant votre identifiant fbx...).\n   * Envoyez le dossier complet à : Offre préférentielle Freebox – 75371 Paris Cedex 08.\n2. Frais de mise en service Freebox :\n   * Si votre offre promotionnelle de souscription inclut leur remboursement, demandez-le directement dans votre Espace Abonné Freebox > Mon abonnement > Remboursement des frais de mise en service.\n\nBelle journée à vous 😊`
+                text: `Voici les modalités pour obtenir le remboursement de vos frais :\n\n1. Frais de résiliation de votre ancien opérateur internet (jusqu'à 100 € sur Freebox / 50 € sur Box 5G) :\n   * Directement ici (le plus simple) : transmettez-nous votre facture de clôture en pièce jointe en réponse à ce message (dans les 2 mois suivant l'activation, aux mêmes nom, prénom et adresse) afin que nous fassions directement le nécessaire.\n   * Ou par courrier postal : envoyez la copie de la facture de clôture + votre e-mail de confirmation Freebox (ou un courrier avec votre identifiant fbx...) à : Offre préférentielle Freebox – 75371 Paris Cedex 08.\n2. Frais de mise en service Freebox :\n   * Si votre offre de souscription inclut leur remboursement, demandez-le dans votre Espace Abonné Freebox > Mon abonnement > Remboursement des frais de mise en service.\n\nBelle journée à vous 😊`
             },
             {
                 cat: "7. 💳 Facturation, Litiges, Retours Matériel & Résiliation",
@@ -1551,6 +1551,132 @@
                 title: "Obtenir le Code RIO Fixe (Liste des numéros de tous les opérateurs)",
                 expert: false,
                 text: `Pour obtenir le code RIO de votre ligne fixe, composez gratuitement le {{TEL_RIO}} directement depuis le téléphone branché à votre box.\n\nSi vous êtes dans l'impossibilité d'appeler depuis votre ligne fixe, appelez gratuitement le serveur vocal de votre opérateur depuis votre mobile :\n* Free : 0805 92 3179\n* Orange : 0800 00 3179\n* SFR / SRR : 0800 97 3179\n* Bouygues Telecom : 0800 943 943\n* Numéricable : 0805 85 89 85\n* OVH : 0805 69 3179\n* Sosh / RED / Prixtel / Virgin / UKTelecom / Réseau Santé Social : 0800 71 3179\n* Keyyo : 0805 031 790 | IP Directions : 0805 28 3179 | Legos : 0805 08 41 98\n* Outremer / Mobius : 0805 51 3179 | Mediaserv : 0805 575 575 | Zeop : 0262 61 62 99\n\nBelle journée à vous,`
+            },
+
+            // =========================================================================
+            // AJOUTS GÉNÉRIQUES (18 NOUVELLES TRAMES — COMPATIBLES RUNCHECKS)
+            // =========================================================================
+
+            // --- PÔLE 1 ---
+            {
+                cat: "1. 🤝 Gestion du Contact, Suivi & Clôture",
+                title: "Prise en charge initiale & demande de précision",
+                expert: false,
+                text: `Je prends bien en charge votre demande concernant [sujet : votre messagerie vocale / votre ligne].\n\nAfin que je puisse vous apporter la solution adaptée le plus rapidement possible, pourriez-vous me préciser l'objet exact de votre demande (ainsi que la ligne concernée : fixe Freebox ou Free Mobile) ?\n\nDès votre retour, je fais le nécessaire pour vous accompagner !\n\nBelle journée à vous 😊`
+            },
+            {
+                cat: "1. 🤝 Gestion du Contact, Suivi & Clôture",
+                title: "Relance générique (Sans réponse abonné)",
+                expert: false,
+                text: `Je me permets de revenir vers vous suite à mon précédent message concernant [objet de la demande].\n\nAvez-vous pu effectuer la démarche de votre côté, ou rencontrez-vous la moindre difficulté ? N'hésitez pas à me faire un retour en réponse à ce message (ou à m'indiquer vos créneaux de disponibilité pour faire le point par téléphone).\n\nSi tout est désormais rentré dans l'ordre, merci de me le confirmer afin que je puisse mettre à jour votre dossier.\n\nBelle journée à vous 😊`
+            },
+            {
+                cat: "1. 🤝 Gestion du Contact, Suivi & Clôture",
+                title: "Relance douce suite message répondeur",
+                expert: false,
+                text: `Je viens d'essayer de vous joindre par téléphone et je me suis permis de vous laisser un petit message sur votre répondeur.\n\nJe revenais simplement vers vous suite à mon précédent message concernant [objet : votre dossier / notre offre mobile]. Il n'y a aucune urgence : si vous avez la moindre question, vous pouvez me répondre directement par écrit ici ou m'indiquer vos disponibilités pour que je vous rappelle au moment qui vous arrange le mieux.\n\nBelle journée à vous 😊`
+            },
+            {
+                cat: "1. 🤝 Gestion du Contact, Suivi & Clôture",
+                title: "Orientation vers une boutique Free proche",
+                expert: false,
+                text: `En cas de difficulté malgré ces manipulations, nos conseillers en boutique Free pourront vous accompagner directement sur place :\n* Boutique Free [Ville / Centre commercial] : [Adresse complète] (ouverte [Horaires]).\n\nVous pouvez également retrouver l'ensemble des boutiques et bornes Free sur : https://www.free.fr/boutiques/\n\nN'hésitez pas à me tenir informé si vous avez besoin d'aide d'ici là ou suite à votre passage en boutique !\n\nBelle journée à vous 😊`
+            },
+
+            // --- PÔLE 2 ---
+            {
+                cat: "2. 🛠️ Diagnostic & Dépannage Réseau Fixe (Fibre / xDSL)",
+                title: "Relance suite refus d'accès domicile (Intervention indispensable)",
+                expert: false,
+                text: `Je reviens vers vous suite au passage programmé de notre technicien concernant le dysfonctionnement sur votre ligne fibre.\n\nJe comprends tout à fait votre réaction, mais la venue du technicien à votre domicile est indispensable pour finaliser la résolution de la panne : il doit impérativement accéder à votre installation intérieure (prise optique et Freebox) afin de tester la continuité de la ligne de bout en bout et vérifier le rétablissement complet de vos services.\n\nUn lien vers le planning de rendez-vous vient de vous être renvoyé par SMS et e-mail afin de choisir le créneau qui vous convient le mieux.\n\nJe reste disponible si vous avez la moindre question !\n\nBelle journée à vous 😊`
+            },
+
+            // --- PÔLE 3 ---
+            {
+                cat: "3. 📶 Débit, Wi-Fi & Écosystème Local (LAN)",
+                title: "Réactivation bande Wi-Fi (Mode Eco Wi-Fi)",
+                expert: false,
+                text: `Rassurez-vous, le diagnostic de votre Freebox indique que votre Wi-Fi est fonctionnel, mais que la bande [6 GHz / 5 GHz] est mise en veille par le Mode Eco Wi-Fi.\n\nVous pouvez la réactiver depuis votre application Free :\n1. Ouvrez l'application Free sur votre smartphone et accédez à Mon Wi-Fi (ou Ma Freebox).\n2. Ouvrez les paramètres de votre réseau personnel puis désactivez l'option Mode Eco Wi-Fi (ou réactivez manuellement la bande concernée).\n3. Validez : après quelques secondes, la carte Wi-Fi repasse en état Active.\n\nSi le souci concerne un appareil relié par câble Ethernet, n'hésitez pas à me le préciser !\n\nBelle journée à vous 😊`
+            },
+
+            // --- PÔLE 4 ---
+            {
+                cat: "4. 📺 Télévision, Player & Services SVOD",
+                title: "Suivi après test d'isolation TV (CPL ou Ethernet direct)",
+                expert: false,
+                text: `Je me permets de revenir vers vous suite à mon précédent message concernant les coupures rencontrées sur votre service Free TV.\n\nAvez-vous eu l'occasion d'effectuer l'un des deux tests proposés — soit via des boîtiers CPL (FreePlugs), soit via un branchement Ethernet direct provisoire entre votre Player et votre Freebox Server — et d'observer si le flux TV restait stable sans coupure ?\n\nMerci de me faire un retour sur le résultat de cet essai afin que nous puissions avancer sur la suite à donner.\n\nBelle journée à vous 😊`
+            },
+
+            // --- PÔLE 5 ---
+            {
+                cat: "5. 📱 Univers Free Mobile (Réseau, SIM, Messagerie & Roaming)",
+                title: "⭐ [Expert] Erreur activation renvoi d'appel Android (*21* / VoLTE & VoWiFi)",
+                expert: true,
+                text: `Aucune activation préalable n'est nécessaire sur votre ligne Free Mobile : le renvoi d'appel vers la France métropolitaine est inclus par défaut.\n\nSur Android, les erreurs via le menu ou le code *21* proviennent généralement des Appels Wi-Fi et de la VoLTE/5G :\n1. Ouvrez Paramètres > Réseau et Internet (ou Connexions) > SIM / Réseaux mobiles, désactivez temporairement Appels Wi-Fi et VoLTE, puis basculez le type de réseau préféré sur 3G.\n2. Ouvrez l'application Téléphone, composez *21*06XXXXXXXX# (sans espace) et appuyez sur Appeler (en choisissant la SIM Free en cas de Double SIM). Un message confirme l'enregistrement.\n3. Repassez ensuite en 5G/4G (recommandé) et réactivez les Appels Wi-Fi : le renvoi reste actif.\n\nAstuce : composez #21# pour désactiver le renvoi ou *#21# pour vérifier son statut.\n\nBelle journée à vous 😊`
+            },
+            {
+                cat: "5. 📱 Univers Free Mobile (Réseau, SIM, Messagerie & Roaming)",
+                title: "⭐ [Expert] Messagerie Vocale Visuelle (MVV) : Messages reçus mais illisibles (Android)",
+                expert: true,
+                text: `Si vos messages vocaux s'affichent bien dans la liste mais ne se lancent pas, le téléchargement du fichier audio via les données mobiles est bloqué. Voici les 4 vérifications dans l'ordre :\n1. Données mobiles : vérifiez qu'elles sont bien actives et attribuées à la SIM Free (en cas de Double SIM).\n2. Espace Abonné (https://mobile.free.fr/account) : dans Mes options, vérifiez que Messagerie Vocale Visuelle est activée (sinon désactivez puis réactivez-la et redémarrez le mobile).\n3. Réseau (APN) : dans Paramètres > Réseau mobile > SIM Free > Noms des points d'accès, réinitialisez les APN (Free et Free MMS) puis redémarrez.\n4. Batterie & Applis : autorisez les données et l'activité en arrière-plan, videz le cache de l'appli, et privilégiez l'application officielle Messagerie Vocale Visuelle Free (en désactivant celle intégrée à Téléphone pour éviter tout conflit).\n\nEn attendant, tous vos messages restent accessibles gratuitement au 666.\n\nBelle journée à vous 😊`
+            },
+            {
+                cat: "5. 📱 Univers Free Mobile (Réseau, SIM, Messagerie & Roaming)",
+                title: "Suivi perturbations réseau mobile avant déclaration d'incident",
+                expert: false,
+                text: `Je me permets de revenir vers vous suite à mon précédent message concernant les perturbations de réseau mobile rencontrées à votre domicile.\n\nAvez-vous eu l'occasion de tester les réglages proposés (désactivation de la VoLTE / changement de mode réseau ou activation des Appels Wi-Fi), et la qualité de vos appels s'est-elle améliorée depuis ?\n\nSi le problème persiste toujours malgré ces manipulations, merci de me le confirmer en réponse à ce message afin que je puisse déclarer officiellement un incident réseau auprès de nos équipes techniques pour votre secteur.\n\nBelle journée à vous 😊`
+            },
+            {
+                cat: "5. 📱 Univers Free Mobile (Réseau, SIM, Messagerie & Roaming)",
+                title: "Carte SIM non reconnue dans une alarme 4G / équipement connecté",
+                expert: false,
+                text: `Lorsqu'une carte SIM Free n'est pas reconnue par un boîtier d'alarme 4G ou un équipement connecté, cela provient généralement de deux causes :\n* Le code PIN est encore actif (la majorité des alarmes ne peuvent pas déverrouiller automatiquement une SIM protégée par PIN).\n* La carte SIM est ancienne ou présente une légère usure incompatible avec les modules 4G récents.\n\nCe que je vous recommande :\n1. Insérez la SIM dans un téléphone mobile pour vérifier que la demande de code PIN est bien désactivée.\n2. Si besoin, rendez-vous en boutique Free (https://www.free.fr/boutiques/) : un conseiller pourra tester votre carte SIM et vous en délivrer une nouvelle immédiatement.\n\nBelle journée à vous 😊`
+            },
+
+            // --- PÔLE 6 ---
+            {
+                cat: "6. 🚀 Vie du Contrat, Déploiement Fibre & Ventes",
+                title: "Confirmation accès Internet OK + Portabilité mobile programmée",
+                expert: false,
+                text: `Bonne nouvelle ! Je vous confirme que l'accès à vos services Internet avec votre Freebox est désormais pleinement opérationnel.\n\nConcernant votre ligne mobile ([Numéro mobile]), votre demande de portabilité depuis [Ancien opérateur] est bien enregistrée et programmée pour le [Date] à [Heure].\n* Le jour J : une brève coupure peut intervenir au moment du basculement. Il vous suffira d'insérer votre carte SIM Free (ou d'activer votre eSIM) et de redémarrer votre téléphone pour profiter immédiatement de votre ligne.\n\n{{ENQUETE}}\n\nBelle journée à vous 😊`
+            },
+            {
+                cat: "6. 🚀 Vie du Contrat, Déploiement Fibre & Ventes",
+                title: "Déménagement Fibre enregistré (En attente de planification)",
+                expert: false,
+                text: `Votre demande de déménagement pour [Mois / Date] est bien enregistrée sur votre dossier.\n\nRassurez-vous, nous reviendrons directement vers vous avant la date réelle de votre déménagement (par SMS, e-mail ou téléphone) afin de vérifier le raccordement fibre de votre futur logement et planifier ensemble le rendez-vous avec un technicien.\n\nD'ici là, vous n'avez aucune démarche supplémentaire à effectuer et vous continuez à profiter normalement de votre connexion actuelle.\n\nBelle journée à vous 😊`
+            },
+
+            // --- PÔLE 7 ---
+            {
+                cat: "7. 💳 Facturation, Litiges, Retours Matériel & Résiliation",
+                title: "Demande photo étiquette (S/N et adresse MAC) avant échange Freebox (SWAP)",
+                expert: false,
+                text: `Suite au dysfonctionnement matériel constaté sur votre Freebox Server, nous allons procéder à l'échange de votre boîtier afin de rétablir pleinement l'ensemble de vos services.\n\nPour me permettre d'enregistrer et de programmer cet échange sans attendre, pourriez-vous me transmettre en réponse à ce message (en pièce jointe) une photo nette et lisible de l'étiquette située sous (ou au dos de) votre boîtier faisant apparaître :\n* le numéro de série (S/N) ;\n* l'adresse MAC.\n\nDès réception de cette photo, je valide immédiatement l'envoi de votre nouveau boîtier et je vous confirme les modalités de livraison en point relais.\n\nBelle journée à vous 😊`
+            },
+            {
+                cat: "7. 💳 Facturation, Litiges, Retours Matériel & Résiliation",
+                title: "Confirmation envoi télécommande (Sans restitution — Chronopost)",
+                expert: false,
+                text: `Je vous confirme que l'envoi de votre nouvelle télécommande Freebox a bien été enregistré sur votre dossier.\n\n* Expédition et livraison : elle sera expédiée dès demain et vous parviendra sous 24h à 48h via Chronopost (vous recevrez une notification par SMS/e-mail pour suivre le colis).\n* Ancienne télécommande : il n'est pas nécessaire de nous la retourner, vous pouvez la conserver ou la déposer dans un point de recyclage dédié aux petits appareils électroniques.\n\nJe reste à votre disposition si vous avez la moindre question !\n\nBelle journée à vous 😊`
+            },
+            {
+                cat: "7. 💳 Facturation, Litiges, Retours Matériel & Résiliation",
+                title: "Confirmation échange télécommande Point Relais (Avec restitution)",
+                expert: false,
+                text: `Je vous confirme que l'échange de votre télécommande Freebox a bien été enregistré sur votre dossier.\n\nVous serez prévenu(e) par SMS et e-mail dès sa disponibilité au point relais : [Nom, adresse et horaires du Point Relais].\n\nComment procéder lors du retrait ? (La nouvelle télécommande est remise uniquement en échange de l'ancienne) :\n1. Emballez votre ancienne télécommande dans un carton.\n2. Présentez-vous au point relais muni de ce colis et de votre pièce d'identité.\n3. Une fois récupérée, associez la nouvelle télécommande à votre Freebox Player (tuto disponible sur https://assistance.free.fr).\n\nBelle journée à vous 😊`
+            },
+            {
+                cat: "7. 💳 Facturation, Litiges, Retours Matériel & Résiliation",
+                title: "Apaisement client mécontent & Dédommagement possible",
+                expert: false,
+                text: `Je suis sincèrement désolé pour cette situation et je comprends tout à fait votre exaspération face à ce délai sans accès à vos services.\n\nJe reste particulièrement vigilant sur l'avancement de votre dossier afin que le rétablissement intervienne au plus vite. Concernant votre facturation, soyez rassuré(e) : un dédommagement sera tout à fait possible pour compenser la période d'interruption dès que votre ligne sera de nouveau opérationnelle.\n\nJe reste pleinement à votre écoute si vous souhaitez que nous fassions le point ensemble.\n\nBelle journée à vous 😊`
+            },
+            {
+                cat: "7. 💳 Facturation, Litiges, Retours Matériel & Résiliation",
+                title: "Refus réévaluation indemnisation (Date d'ouverture ticket + Courrier Réclamation)",
+                expert: false,
+                text: `Je comprends votre déception face au montant de l'indemnisation annoncé au regard de la durée des désagréments subis.\n\nDans le cadre du traitement standard, le calcul des indemnisations se base strictement sur la date officielle d'ouverture du ticket d'incident dans nos outils : à mon niveau, il ne m'est pas possible de modifier ce montant.\n\nPour demander un réexamen exceptionnel de votre dossier, un courrier postal est obligatoire :\n* Destinataire : Free – Service Abonnés – 75371 Paris Cedex 08\n* À joindre : le formulaire de réclamation (téléchargeable depuis votre Espace Abonné), votre identifiant abonné, la date exacte du début des dysfonctionnements et le récapitulatif des faits.\n\nBelle journée à vous 😊`
             }
         ];
 
@@ -1559,7 +1685,7 @@
             TEL_ABONNES: '3244', TEL_RIO: '3179', TEL_ID: '555',
             TEL_RESIL_FBX: '3244', TEL_RESIL_MOB: '3244', TEL_ARCHIVES: '08 92 13 51 61',
             PRIX_FIDELITE: '9,99', PRIX_FIDELITE_APRES: '15,99', NOM_5G: 'Forfait Free 5G+',
-            ENQUETE: 'Un petit questionnaire va vous être envoyé pour donner votre avis sur la prise en charge de votre demande (et non sur la solution apportée). Merci d’avance, cela encourage toute l’équipe Free Proxi ⭐',
+            ENQUETE: 'Suite à notre échange, vous recevrez prochainement une enquête de satisfaction (accessible directement depuis votre application Free, votre Espace Abonné dans la rubrique Assistance, ainsi que par e-mail). Elle porte sur la qualité de mon accompagnement (et non sur la situation rencontrée) : votre retour me sera très précieux ⭐',
             FIN: 'Belle journée à vous 😊'
         };
         const fx = t => t.replace(/\{\{(\w+)\}\}/g, (m, k) => FACTS[k] !== undefined ? FACTS[k] : m);
@@ -1571,11 +1697,11 @@
             ['Diagnostic Fibre / Box bloquée','Ticket Incident Fibre 1','Ticket Incident Fibre 2','RDV Technicien : Envoi lien','RDV Technicien : Confirmation','Retard Technicien','Clôture suite Intervention Technicien'],
             ['Ticket ADSL','Demande de Dédommagement','Clôture suite Intervention Technicien'],
             ['Demande de résiliation Freebox','Relance avant facturation','Contestation frais non-restitution','Restitution incomplète'],
-            ['Échange de matériel (SWAP)','Clôture suite SWAP'],
+            ['Demande photo étiquette (S/N et adresse MAC)','Échange de matériel (SWAP)','Clôture suite SWAP'],
             ['Créer ou réinitialiser son mot de passe','Réinitialisation du mot de passe déclenchée (Espace Abonné Freebox)']
         ];
         // Vocabulaire de recherche : synonymes (sans accents)
-        const SYN = { mdp:['mot de passe'], password:['mot de passe'], wifi:['wi-fi'], resil:['resiliation'], resilier:['resiliation'], box:['freebox'], backup:['box 4g'], coupure:['panne','incident'], panne:['incident','ticket'], facture:['facturation','paiement'], rib:['bancaire','iban'], sim:['esim','carte sim'], tv:['television','player'], debit:['speedtest'], lent:['debit','wi-fi'], rembourser:['remboursement','odr'], pin:['puk'], appli:['application'], app:['application'] };
+        const SYN = { mdp:['mot de passe'], password:['mot de passe'], wifi:['wi-fi'], resil:['resiliation'], resilier:['resiliation'], box:['freebox'], backup:['box 4g'], coupure:['panne','incident'], panne:['incident','ticket'], facture:['facturation','paiement'], rib:['bancaire','iban'], sim:['esim','carte sim'], tv:['television','player'], debit:['speedtest'], lent:['debit','wi-fi'], rembourser:['remboursement','odr'], pin:['puk'], appli:['application'], app:['application'], mvv:['messagerie','vocale'], renvoi:['*21*','transfert'], boutique:['relais','agence'], alarme:['sim'], telco:['telecommande'], mac:['etiquette','swap'] };
 
         const LS = {
             get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
