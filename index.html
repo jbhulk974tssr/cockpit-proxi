@@ -328,7 +328,6 @@
         }
         .card {
             background: var(--card-bg);
-            backdrop-filter: blur(10px);
             border-radius: var(--radius-card);
             padding: 18px;
             box-shadow: 0 4px 18px rgba(0,0,0,0.04);
@@ -511,25 +510,6 @@
         .composer-dock h4 { margin:0; font-size:.9rem; display:flex; justify-content:space-between; align-items:center; color:var(--free-red); font-weight:800; }
         .composer-dock textarea { height:130px; margin:0; font-size:.83rem; }
 
-        .theme-fab {
-            position: fixed;
-            bottom: 14px;
-            left: 14px;
-            z-index: 260;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            background: var(--glass-bg);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1.5px solid var(--free-red);
-            padding: 6px 10px;
-            border-radius: var(--radius-pill);
-            box-shadow: 0 8px 28px rgba(0,0,0,0.22);
-            flex-wrap: wrap;
-        }
-        .theme-fab span { font-size: 0.74rem; font-weight: 800; padding: 0 4px; color: var(--dark); }
-        .theme-fab .theme-pill { padding: 4px 9px; font-size: 0.73rem; }
 
         /* =====================================================================
            2. THÈME SOMBRE : FREEBOX ULTRA CYBER-OLED
@@ -696,7 +676,7 @@
         <div class="hud-stats">
             <div class="stat-pill"><small>Base Trames</small><strong id="statTotal">131</strong></div>
             <div class="stat-pill"><small>Modèles Expert</small><strong id="statExpert">25</strong></div>
-            <div class="stat-pill"><small>Copies Session</small><strong id="statCopies">0</strong></div>
+            <div class="stat-pill"><small>Session (Total)</small><strong id="statCopies">0 (0)</strong></div>
             <div class="stat-pill"><small>Mode Horaire</small><strong id="statMode">Auto</strong></div>
         </div>
     </div>
@@ -744,9 +724,14 @@
         <select id="categorySelect" class="category-select" onchange="renderCards()">
             <option value="all">📁 Tous les pôles</option>
         </select>
-        <input type="text" id="searchInput" class="search-bar" oninput="renderSoon()" placeholder="🔍 Mot-clé ou demande abonné (ex: ODR, RIO, eSIM, FreePlug, 8bit, GAMOT...)" autocomplete="off">
+        <div style="position:relative;flex:1;min-width:220px;display:flex;align-items:center;">
+            <input type="text" id="searchInput" class="search-bar" style="width:100%;padding-right:34px;" oninput="renderSoon()" placeholder="🔍 Mot-clé ou demande abonné (ex: ODR, RIO, eSIM, FreePlug, 8bit, GAMOT...)" autocomplete="off">
+            <button type="button" onclick="clearSearch()" title="Effacer la recherche" style="position:absolute;right:10px;background:none;border:none;color:var(--muted);cursor:pointer;font-weight:900;font-size:.95rem;">✕</button>
+        </div>
         <button class="chip" onclick="deepSearch()" title="Chercher cette saisie sur Assistance Free">🌐 Chercher Site Free</button>
         <button id="favOnly" class="chip" onclick="toggleFavOnly()">⭐ Favoris</button>
+        <button id="expOnly" class="chip" onclick="toggleExpOnly()">🏅 Expert</button>
+        <button id="cusOnly" class="chip" onclick="toggleCusOnly()">📝 Perso</button>
         <button id="compactBtn" class="chip" onclick="toggleCompact()" title="Réduire la hauteur des cartes pour écran partagé">📐 Vue Compacte</button>
         
     </div>
@@ -810,6 +795,7 @@
         <h4>
             <span>🧩 Assemblage Multi-Trames (<span id="compCount">0</span>)</span>
             <span style="display:flex;gap:6px">
+                <button class="btn-mini" onclick="popComposer()" title="Retirer la dernière trame ajoutée" style="padding:3px 8px;font-size:.74rem">↩️ Retirer</button>
                 <button class="btn-mini" onclick="clearComposer()" style="padding:3px 8px;font-size:.74rem">Vider</button>
                 <button class="btn-mini" onclick="toggleComposer(false)" style="padding:3px 8px;font-size:.74rem">✖</button>
             </span>
@@ -1647,6 +1633,47 @@
                 text: `Votre demande de déménagement pour [Mois / Date] est bien enregistrée sur votre dossier.\n\nRassurez-vous, nous reviendrons directement vers vous avant la date réelle de votre déménagement (par SMS, e-mail ou téléphone) afin de vérifier le raccordement fibre de votre futur logement et planifier ensemble le rendez-vous avec un technicien.\n\nD'ici là, vous n'avez aucune démarche supplémentaire à effectuer et vous continuez à profiter normalement de votre connexion actuelle.\n\nBelle journée à vous 😊`
             },
 
+            // --- PÔLE 2 (Compléments génériques) ---
+            {
+                cat: "2. 🛠️ Diagnostic & Dépannage Réseau Fixe (Fibre / xDSL)",
+                title: "Erreur BAD PSU Freebox Ultra (Alimentation USB-C PD 20V / 60W)",
+                expert: false,
+                text: `Le message « BAD PSU » affiché sur l'écran de votre Freebox Ultra indique que le bloc d'alimentation actuellement branché ne fournit pas la puissance requise (norme USB-C Power Delivery 20 V / 3 A — 60 W).
+
+Voici les vérifications rapides à effectuer :
+1. Utilisez impérativement le bloc d'alimentation USB-C d'origine fourni avec la Freebox Ultra (un chargeur de téléphone ou un ancien bloc Freebox ne suffit pas).
+2. Débranchez puis rebranchez fermement le câble USB-C côté bloc secteur et côté Freebox, en la branchant directement sur une prise électrique murale.
+3. Si le message « BAD PSU » persiste avec le bloc d'origine sur une autre prise murale, dites-le-moi afin que je déclenche l'envoi gratuit d'un nouveau bloc d'alimentation.
+
+Belle journée à vous 😊`
+            },
+            {
+                cat: "2. 🛠️ Diagnostic & Dépannage Réseau Fixe (Fibre / xDSL)",
+                title: "Proposition RDV téléphonique de diagnostic avant intervention technicien",
+                expert: false,
+                text: `Afin de vérifier ensemble votre installation (câblage, voyants de la Freebox et tests en direct) et de planifier si nécessaire le passage d'un technicien à votre domicile, je vous propose que nous fassions un point par téléphone.
+
+Pouvez-vous m'indiquer vos créneaux de disponibilité (ainsi que le numéro sur lequel vous joindre) ?
+
+Dans l'attente de votre retour,
+
+Belle journée à vous 😊`
+            },
+
+            // --- PÔLE 1 (Complément générique) ---
+            {
+                cat: "1. 🤝 Gestion du Contact, Suivi & Clôture",
+                title: "Dernière relance avant clôture du suivi (Sans retour abonné)",
+                expert: false,
+                text: `Je me permets une dernière relance suite à mes précédents messages concernant [objet de la demande], restés sans retour de votre part.
+
+Si tout est désormais rentré dans l'ordre de votre côté, vous n'avez rien de particulier à faire : sans réponse sous 48h, je clôturerai ce suivi sereinement.
+
+Si le souci persiste ou si vous avez toujours besoin d'aide, répondez simplement à ce message (notre historique est conservé) afin que nous reprenions ensemble.
+
+Belle journée à vous 😊`
+            },
+
             // --- PÔLE 7 ---
             {
                 cat: "7. 💳 Facturation, Litiges, Retours Matériel & Résiliation",
@@ -1714,22 +1741,45 @@
         let allModels = [...customModels, ...baseModels];
         const favs = new Set(LS.get('fp_favs', []));
         const usage = LS.get('fp_usage', {});
-        let favOnly = false;
-        const edited = {}, varVals = {};   // textes retouchés à la main (conservés lors des rafraîchissements)
+        let favOnly = false, expOnly = false, cusOnly = false;
+        let sessionCopies = 0;
+        const edited = {}, varVals = {};
         function renderSoon() { clearTimeout(renderSoon.t); renderSoon.t = setTimeout(renderCards, 180); }
         const keyOf = m => m.cat + '|' + m.title;
+
+        function copyToClipboard(text, onSuccess) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text)
+                    .then(onSuccess)
+                    .catch(() => fallbackCopy(text, onSuccess));
+            } else {
+                fallbackCopy(text, onSuccess);
+            }
+        }
+
+        function fallbackCopy(text, onSuccess) {
+            const tmp = document.createElement('textarea');
+            tmp.value = text;
+            tmp.style.cssText = 'position:fixed;opacity:0;pointer-events:none;';
+            document.body.appendChild(tmp);
+            tmp.select();
+            let ok = false;
+            try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+            document.body.removeChild(tmp);
+            if (ok) onSuccess();
+            else toast('Échec de la copie ❌');
+        }
 
         function timeMode() {
             const sel = document.getElementById('dynTime');
             const mode = sel ? sel.value : 'auto';
             if (mode !== 'auto') return mode;
-            const now = new Date(), h = now.getHours(), d = now.getDay();   // 0 dim, 5 ven, 6 sam
+            const now = new Date(), h = now.getHours(), d = now.getDay();
             if (d === 6 || (d === 5 && h >= 17) || (d === 0 && h < 17)) return 'weekend';
             if (h >= 17 || h < 5) return 'evening';
             return 'day';
         }
 
-        // Formules de fin : journée / soirée / week-end (appelée à l'affichage ET à la copie)
         function adaptClosing(t) {
             const m = timeMode();
             if (m === 'weekend') {
@@ -1760,14 +1810,23 @@
         }
 
         function resetSubscriber() {
-            document.getElementById('dynName').value = '';
-            document.getElementById('dynStep').value = '';
-            document.getElementById('dynDate').value = '';
-            document.getElementById('dynHour').value = '';
-            const hl = document.getElementById('dynHello'); if (hl) hl.checked = false;
+            ['dynName', 'dynStep', 'dynDate', 'dynHour'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+            const hl = document.getElementById('dynHello');
+            if (hl) hl.checked = false;
             Object.keys(edited).forEach(k => delete edited[k]);
+            Object.keys(varVals).forEach(k => delete varVals[k]);
+            if (compParts.length) clearComposer(true);
             renderCards();
-            toast('Infos abonné réinitialisées 🧹');
+            toast('Dossier abonné réinitialisé 🧹');
+        }
+
+        function clearSearch() {
+            const s = document.getElementById('searchInput');
+            if (s) { s.value = ''; s.focus(); }
+            renderCards();
         }
 
         function toggleCompact() {
@@ -1777,7 +1836,10 @@
 
         const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
         let searchIndex = [], titleIndex = [];
-        function buildIndex() { searchIndex = allModels.map(m => norm(m.title + ' ' + fx(m.text))); titleIndex = allModels.map(m => norm(m.title)); }
+        function buildIndex() {
+            searchIndex = allModels.map(m => norm(m.cat + ' ' + m.title + ' ' + fx(m.text)));
+            titleIndex = allModels.map(m => norm(m.title));
+        }
         buildIndex();
 
         const OFFICIAL_LINKS = [
@@ -1800,7 +1862,7 @@
             nav.innerHTML = '';
             OFFICIAL_LINKS.forEach(([label, url]) => {
                 const a = document.createElement('a');
-                a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = label;
+                a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = label;
                 nav.appendChild(a);
             });
             const tel = document.createElement('span');
@@ -1816,7 +1878,7 @@
                 try { sessionStorage.setItem('fp_gwarn', '1'); } catch (e) {}
             }
             const q = document.getElementById('searchInput').value.trim() || 'assistance freebox';
-            window.open('https://www.google.fr/search?q=site:free.fr+' + encodeURIComponent(q), '_blank');
+            window.open('https://www.google.fr/search?q=site:free.fr+' + encodeURIComponent(q), '_blank', 'noopener,noreferrer');
         }
 
         const THEMES = [
@@ -1853,8 +1915,6 @@
             document.documentElement.dataset.theme = t;
             document.body.dataset.theme = t;
             const found = THEMES.find(x => x[0] === t);
-            const sel = document.getElementById('themeSelect');
-            if (sel) sel.value = t;
             const q = document.getElementById('nielQuote');
             if (q && found[2]) q.textContent = found[2];
             document.querySelectorAll('.theme-pill').forEach(p => {
@@ -1900,11 +1960,23 @@
             populateCategories();
             renderRecent();
             renderCards();
+            updateClock();
+            updateStats();
         }
 
         function toggleFavOnly() {
             favOnly = !favOnly;
             document.getElementById('favOnly').classList.toggle('active', favOnly);
+            renderCards();
+        }
+        function toggleExpOnly() {
+            expOnly = !expOnly;
+            document.getElementById('expOnly').classList.toggle('active', expOnly);
+            renderCards();
+        }
+        function toggleCusOnly() {
+            cusOnly = !cusOnly;
+            document.getElementById('cusOnly').classList.toggle('active', cusOnly);
             renderCards();
         }
 
@@ -1943,6 +2015,8 @@
             const list = [];
             allModels.forEach((m, i) => {
                 if (favOnly && !favs.has(keyOf(m))) return;
+                if (expOnly && !m.expert) return;
+                if (cusOnly && !m.custom) return;
                 let sc = 0;
                 for (const al of alts) {
                     if (al.some(x => titleIndex[i].includes(x))) sc += 3;
@@ -1980,11 +2054,15 @@
                 const card = document.createElement('div');
                 card.className = 'card' + (m.expert ? ' expert' : '');
 
-                const tpl = adaptGreeting(fx(m.text));
+                const computeTpl = () => adaptGreeting(fx(m.text));
+                const tpl = computeTpl();
                 const vals = varVals[k] || (varVals[k] = {});
-                const fillVars = () => { let o = tpl; Object.keys(vals).forEach(v => { if (vals[v]) o = o.split(v).join(vals[v]); }); return o; };
+                const fillVars = () => {
+                    let o = computeTpl();
+                    Object.keys(vals).forEach(v => { if (vals[v]) o = o.split(v).join(vals[v]); });
+                    return o;
+                };
                 const adaptedText = (edited[k] !== undefined) ? edited[k] : fillVars();
-                const hasUnfilledVar = /\[[^\]]+\]/.test(adaptedText);
 
                 const head = document.createElement('div');
                 head.className = 'card-header';
@@ -1997,17 +2075,17 @@
                 rightBox.style.alignItems = 'center';
                 rightBox.style.gap = '6px';
 
-                if (hasUnfilledVar) {
-                    const warn = document.createElement('span');
-                    warn.className = 'badge-warn';
-                    warn.textContent = '⚠️ Variable [ ]';
-                    warn.title = 'Ce message contient une variable entre crochets à compléter en haut ou dans le texte';
-                    rightBox.appendChild(warn);
-                }
+                const warn = document.createElement('span');
+                warn.className = 'badge-warn';
+                warn.textContent = '⚠️ Variable [ ]';
+                warn.title = 'Ce message contient une variable entre crochets à compléter';
+                warn.style.display = /\[[^\]]+\]/.test(adaptedText) ? 'inline-block' : 'none';
+                rightBox.appendChild(warn);
 
                 const used = document.createElement('span');
                 used.className = 'used';
                 used.textContent = usage[k] ? 'Utilisé ' + usage[k] + '×' : '';
+
                 const star = document.createElement('button');
                 star.className = 'star' + (favs.has(k) ? ' on' : '');
                 star.title = 'Épingler en favori';
@@ -2017,10 +2095,33 @@
                     star.classList.toggle('on', favs.has(k));
                     LS.set('fp_favs', [...favs]);
                 };
-                const nw = adaptedText.split(/\s+/).length;
-                const len = document.createElement('span'); len.className = 'len' + (nw > 180 ? ' long' : ''); len.textContent = nw + ' mots'; rightBox.appendChild(len);
-                if (VERIFIED.some(v => m.title.includes(v))) { const ok = document.createElement('span'); ok.className = 'badge-ok'; ok.textContent = '✔ Vérifié 11/2026'; ok.title = 'Recoupé avec assistance.free.fr / www.free.fr le 07/11/2026'; rightBox.appendChild(ok); }
-                rightBox.append(used, star);
+
+                const len = document.createElement('span');
+                const refreshMeta = txt => {
+                    const nw = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+                    len.className = 'len' + (nw > 180 ? ' long' : '');
+                    len.textContent = nw + ' mots';
+                    warn.style.display = /\[[^\]]+\]/.test(txt) ? 'inline-block' : 'none';
+                };
+                refreshMeta(adaptedText);
+                rightBox.appendChild(len);
+
+                if (VERIFIED.some(v => m.title.includes(v))) {
+                    const ok = document.createElement('span');
+                    ok.className = 'badge-ok';
+                    ok.textContent = '✔ Vérifié 11/2026';
+                    ok.title = 'Recoupé avec assistance.free.fr / www.free.fr';
+                    rightBox.appendChild(ok);
+                }
+
+                const resetCardBtn = document.createElement('button');
+                resetCardBtn.className = 'star';
+                resetCardBtn.style.fontSize = '1rem';
+                resetCardBtn.title = 'Rétablir le texte d’origine de cette trame';
+                resetCardBtn.textContent = '↺';
+                resetCardBtn.style.display = (edited[k] !== undefined || Object.values(vals).some(Boolean)) ? 'inline-block' : 'none';
+
+                rightBox.append(resetCardBtn, used, star);
                 if (m.custom) {
                     const del = document.createElement('button');
                     del.className = 'star'; del.title = 'Supprimer cette trame personnelle'; del.textContent = '🗑️';
@@ -2033,7 +2134,18 @@
                 h2.textContent = m.title;
                 const ta = document.createElement('textarea');
                 ta.value = adaptedText;
-                ta.addEventListener('input', () => { edited[k] = ta.value; });
+                ta.addEventListener('input', () => {
+                    edited[k] = ta.value;
+                    resetCardBtn.style.display = 'inline-block';
+                    refreshMeta(ta.value);
+                });
+
+                resetCardBtn.onclick = () => {
+                    delete edited[k];
+                    delete varVals[k];
+                    renderCards();
+                    toast('Trame rétablie ↺');
+                };
 
                 const btnRow = document.createElement('div');
                 btnRow.className = 'btn-row';
@@ -2051,7 +2163,7 @@
 
                 const btnComp = document.createElement('button');
                 btnComp.className = 'btn-compose';
-                btnComp.title = 'Empiler cette trame dans le assembleur Multi-Trames (en bas à droite)';
+                btnComp.title = 'Empiler cette trame dans l’assembleur Multi-Trames (en bas à droite)';
                 btnComp.textContent = '+ 🧩';
                 btnComp.onclick = () => addToComposer(ta.value);
                 btnRow.append(btn, btnUpsell, btnComp);
@@ -2061,9 +2173,15 @@
                     const idx = fl.findIndex(t => m.title.includes(t));
                     const nextT = fl[idx + 1];
                     const nm = nextT && allModels.find(x => x.title.includes(nextT));
-                    if (nm) { const nb = document.createElement('button'); nb.className = 'btn-upsell'; nb.style.background = '#6b7280'; nb.textContent = '➡️ Suite'; nb.title = nm.title;
+                    if (nm) {
+                        const nb = document.createElement('button');
+                        nb.className = 'btn-upsell';
+                        nb.style.background = '#6b7280';
+                        nb.textContent = '➡️ Suite';
+                        nb.title = nm.title;
                         nb.onclick = () => { document.getElementById('searchInput').value = nm.title; renderCards(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
-                        btnRow.appendChild(nb); }
+                        btnRow.appendChild(nb);
+                    }
                 }
 
                 const urls = urlsOf(m.text);
@@ -2071,7 +2189,7 @@
                 linkBox.className = 'card-links';
                 urls.forEach(u => {
                     const a = document.createElement('a');
-                    a.href = u; a.target = '_blank'; a.rel = 'noopener';
+                    a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer';
                     a.textContent = '🔗 ' + u.replace(/^https?:\/\/(www\.)?/, '');
                     linkBox.appendChild(a);
                 });
@@ -2081,8 +2199,17 @@
                 if (vlist.length) {
                     const vr = document.createElement('div'); vr.className = 'var-row';
                     vlist.forEach(v => {
-                        const inp = document.createElement('input'); inp.placeholder = v.slice(1, -1); inp.value = vals[v] || '';
-                        inp.addEventListener('input', () => { vals[v] = inp.value.trim(); const o = fillVars(); ta.value = o; edited[k] = o; });
+                        const inp = document.createElement('input');
+                        inp.placeholder = v.slice(1, -1);
+                        inp.value = vals[v] || '';
+                        inp.addEventListener('input', () => {
+                            vals[v] = inp.value.trim();
+                            const o = fillVars();
+                            ta.value = o;
+                            delete edited[k];
+                            resetCardBtn.style.display = Object.values(vals).some(Boolean) ? 'inline-block' : 'none';
+                            refreshMeta(o);
+                        });
                         vr.appendChild(inp);
                     });
                     card.appendChild(vr);
@@ -2109,22 +2236,27 @@
             if (leftover && !confirm('Ce message contient encore une variable à compléter (' + leftover[0] + '). Copier quand même ?')) return;
             const done = () => {
                 usage[key] = (usage[key] || 0) + 1;
+                sessionCopies++;
                 LS.set('fp_usage', usage);
                 pushRecent(key);
-                usedEl.textContent = 'Utilisé ' + usage[key] + '×'; updateHud();
+                usedEl.textContent = 'Utilisé ' + usage[key] + '×';
+                updateStats();
                 const o = btn.textContent;
                 btn.textContent = withUpsell ? 'Copié + 🎁 ! ✔' : 'Copié ! ✔';
                 btn.classList.add('copied');
                 toast(withUpsell ? 'Message + Offre Fidélité copiés ✔' : 'Message copié ✔');
                 setTimeout(() => { btn.textContent = o; btn.classList.remove('copied'); }, 1500);
             };
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(txt).then(done).catch(() => { ta.select(); document.execCommand('copy'); done(); });
-            } else { ta.select(); document.execCommand('copy'); done(); }
+            copyToClipboard(txt, done);
         }
 
         function openAddModal() { document.getElementById('addModal').classList.add('open'); }
-        function closeAddModal() { document.getElementById('addModal').classList.remove('open'); }
+        function closeAddModal() {
+            document.getElementById('addModal').classList.remove('open');
+            const t = document.getElementById('newTitle'); if (t) t.value = '';
+            const x = document.getElementById('newText'); if (x) x.value = '';
+            const e = document.getElementById('newExpert'); if (e) e.checked = false;
+        }
 
         function saveNewTrame() {
             const cat = document.getElementById('newCat').value;
@@ -2140,6 +2272,7 @@
             buildIndex();
             closeAddModal();
             renderCards();
+            updateStats();
             toast('Nouvelle trame enregistrée ✔');
         }
 
@@ -2156,14 +2289,16 @@
             const items = recent.map(k => allModels.find(m => keyOf(m) === k)).filter(Boolean);
             if (!items.length) return;
             const b = document.createElement('b'); b.textContent = 'Récents :'; bar.appendChild(b);
-            items.forEach(m => { const c = document.createElement('button'); c.className = 'chip'; c.style.fontSize = '.75rem';
+            items.forEach(m => {
+                const c = document.createElement('button'); c.className = 'chip'; c.style.fontSize = '.75rem';
                 c.textContent = m.title.replace(/^⭐ \[Expert\] /, '').slice(0, 34);
-                c.onclick = () => { document.getElementById('searchInput').value = m.title; renderCards(); }; bar.appendChild(c); });
+                c.onclick = () => { document.getElementById('searchInput').value = m.title; renderCards(); };
+                bar.appendChild(c);
+            });
         }
         function copyBlock(name) {
             const t = adaptClosing(name === 'FIDELITE' ? UPSELL_PHRASE.trim() : fx('{{' + name + '}}'));
-            const done = () => toast('Bloc copié ✔');
-            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done); else done();
+            copyToClipboard(t, () => toast('Bloc copié ✔'));
         }
         function runChecks() {
             const issues = [], titles = {};
@@ -2221,16 +2356,13 @@
             buildIndex();
             populateCategories();
             renderCards();
+            updateStats();
             toast('Trame supprimée');
         }
 
         function exportCustom() {
             if (!customModels.length) return toast('Aucune trame personnelle à exporter');
-            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(customModels, null, 2));
-            const a = document.createElement('a');
-            a.href = dataStr;
-            a.download = "trames-perso-free-proxi.json";
-            a.click();
+            download('trames-perso-free-proxi.json', 'application/json', JSON.stringify(customModels, null, 2));
         }
 
         document.addEventListener('keydown', e => {
@@ -2238,18 +2370,22 @@
             const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName);
             if (e.key === '/' && !typing) { e.preventDefault(); search.focus(); search.select(); }
             else if (!typing && /^[1-9]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) { const bs = document.querySelectorAll('#cardsContainer .btn'); if (bs[+e.key - 1]) bs[+e.key - 1].click(); }
-            else if (e.key === 'Escape') { search.value = ''; search.blur(); closeAddModal(); renderCards(); }
+            else if (e.key === 'Escape') {
+                const qc = document.getElementById('qcModal');
+                const add = document.getElementById('addModal');
+                if (qc && qc.classList.contains('open')) { qc.classList.remove('open'); return; }
+                if (add && add.classList.contains('open')) { closeAddModal(); return; }
+                search.value = ''; search.blur(); renderCards();
+            }
             else if (e.key === 'Enter' && document.activeElement === search) {
                 const b = document.querySelector('#cardsContainer .btn');
                 if (b) b.click();
             }
         });
 
-
         let compParts = [];
         function copyRaw(txt) {
-            const done = () => toast('Copié dans le presse-papiers ✔');
-            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done); else done();
+            copyToClipboard(txt, () => toast('Copié dans le presse-papiers ✔'));
         }
         function toggleComposer(open) {
             const dock = document.getElementById('composerDock');
@@ -2257,7 +2393,8 @@
         }
         function stripClosingLine(t) {
             const parts = t.trim().split(/\n\n+/);
-            if (parts.length > 1 && /(journée|soirée|week-end|bientôt|retour|disponible|😊|⭐)/i.test(parts[parts.length - 1])) {
+            const last = parts[parts.length - 1] || '';
+            if (parts.length > 1 && last.length < 110 && /^(Belle|Bonne|Très bonne|Excellente|Bon|Très bon|Excellent|À (très )?bientôt|Dans l['’]attente|Je reste)/i.test(last)) {
                 parts.pop();
             }
             return parts.join('\n\n');
@@ -2265,8 +2402,7 @@
         function stripOpeningHello(t) {
             return t.replace(/^(Bonjour|Bonsoir)[^\n]*\n\n/i, '');
         }
-        function addToComposer(txt) {
-            compParts.push(txt.trim());
+        function rebuildComposer() {
             const merged = compParts.map((p, idx) => {
                 let s = p;
                 if (idx > 0) s = stripOpeningHello(s);
@@ -2277,20 +2413,31 @@
             if (area) area.value = adaptClosing(merged);
             const cnt = document.getElementById('compCount');
             if (cnt) cnt.textContent = compParts.length;
-            toggleComposer(true);
-            toast('Trame ajoutée à l\'assemblage 🧩 (' + compParts.length + ')');
         }
-        function clearComposer() {
+        function addToComposer(txt) {
+            compParts.push(txt.trim());
+            rebuildComposer();
+            toggleComposer(true);
+            toast('Trame ajoutée à l’assemblage 🧩 (' + compParts.length + ')');
+        }
+        function popComposer() {
+            if (!compParts.length) return toast('Aucune trame à retirer');
+            compParts.pop();
+            rebuildComposer();
+            if (!compParts.length) toggleComposer(false);
+            toast('Dernière trame retirée ↩️');
+        }
+        function clearComposer(silent = false) {
             compParts = [];
             const area = document.getElementById('composerArea');
             if (area) area.value = '';
             const cnt = document.getElementById('compCount');
             if (cnt) cnt.textContent = '0';
-            toast('Assemblage vidé 🧹');
+            if (!silent) toast('Assemblage vidé 🧹');
         }
         function copyComposer(withUpsell) {
             const area = document.getElementById('composerArea');
-            if (!area || !area.value.trim()) return toast('Aucune trame dans l\'assemblage');
+            if (!area || !area.value.trim()) return toast('Aucune trame dans l’assemblage');
             let txt = adaptClosing(area.value.trim());
             if (withUpsell) {
                 const parts = txt.split('\n\n');
@@ -2301,32 +2448,39 @@
             }
             const leftover = txt.match(/\[[^\]]+\]/);
             if (leftover && !confirm('Ce message assemblé contient encore une variable à compléter (' + leftover[0] + '). Copier quand même ?')) return;
-            const done = () => toast(withUpsell ? 'Assemblage + Fidélité copiés ✔' : 'Assemblage copié ✔');
-            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done); else { area.select(); document.execCommand('copy'); done(); }
+            copyToClipboard(txt, () => {
+                sessionCopies++;
+                updateStats();
+                toast(withUpsell ? 'Assemblage + Fidélité copiés ✔' : 'Assemblage copié ✔');
+            });
         }
 
-
-        function updateHud() {
+        function updateClock() {
             const now = new Date();
             const clk = document.getElementById('hudClock');
             if (clk) clk.textContent = now.toLocaleTimeString('fr-FR');
-            const stTot = document.getElementById('statTotal');
-            if (stTot) stTot.textContent = allModels.length;
-            const stExp = document.getElementById('statExpert');
-            if (stExp) stExp.textContent = allModels.filter(m => m.expert).length;
-            const stCop = document.getElementById('statCopies');
-            if (stCop) stCop.textContent = Object.values(usage).reduce((a, b) => a + b, 0);
             const stMod = document.getElementById('statMode');
             if (stMod) {
                 const tm = timeMode();
                 stMod.textContent = tm === 'weekend' ? '🎉 Week-end' : (tm === 'evening' ? '🌙 Soirée' : '☀️ Journée');
             }
         }
-        setInterval(updateHud, 1000);
+        function updateStats() {
+            const stTot = document.getElementById('statTotal');
+            if (stTot) stTot.textContent = allModels.length;
+            const stExp = document.getElementById('statExpert');
+            if (stExp) stExp.textContent = allModels.filter(m => m.expert).length;
+            const stCop = document.getElementById('statCopies');
+            if (stCop) {
+                const total = Object.values(usage).reduce((a, b) => a + b, 0);
+                stCop.textContent = sessionCopies + ' (' + total + ')';
+            }
+        }
 
-        initApp();
-        updateHud();
-        window.onload = initApp;
+        document.addEventListener('DOMContentLoaded', () => {
+            initApp();
+            setInterval(updateClock, 1000);
+        });
     </script>
 </body>
 </html>
