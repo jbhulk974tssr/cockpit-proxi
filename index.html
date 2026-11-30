@@ -888,7 +888,7 @@
                 cat: "1. 🤝 Gestion du Contact, Suivi & Clôture",
                 title: "Satcli (Explication de l'enquête 1 à 5 étoiles)",
                 expert: false,
-                text: `Merci beaucoup ! 😊\n\nVous allez recevoir un petit lien d’évaluation. Il porte sur la prise en charge de votre demande (l’écoute, la réactivité et le suivi), et non sur la réponse apportée.\n\nVous pourrez laisser une note de 1 (pas satisfait) à 5 (très satisfait), ainsi qu’un petit commentaire ⭐\n\nExcellente journée à vous ☀️`
+                text: `Merci beaucoup ! 😊\n\n{{ENQUETE}}\n\nVous pourrez laisser une note de 1 (pas satisfait) à 5 (très satisfait), ainsi qu’un petit commentaire.\n\nExcellente journée à vous ☀️`
             },
             {
                 cat: "1. 🤝 Gestion du Contact, Suivi & Clôture",
@@ -900,7 +900,7 @@
                 cat: "1. 🤝 Gestion du Contact, Suivi & Clôture",
                 title: "Clôture Rapide",
                 expert: false,
-                text: `Super ! N'hésitez pas si vous avez d'autres demandes.\n\nJe vous invite également à me laisser un retour via le petit lien qui vous sera envoyé, cela encourage beaucoup votre équipe Free Proxi ⭐.\n\nTrès bonne journée à vous !`
+                text: `Super ! N'hésitez pas si vous avez d'autres demandes.\n\n{{ENQUETE}}\n\nTrès bonne journée à vous !`
             },
             {
                 cat: "1. 🤝 Gestion du Contact, Suivi & Clôture",
@@ -952,13 +952,13 @@
                 cat: "2. 🛠️ Diagnostic & Dépannage Réseau Fixe (Fibre / xDSL)",
                 title: "DERCO en cours (Panne collective secteur)",
                 expert: false,
-                text: `Un incident réseau s'est déclaré sur votre secteur, affectant actuellement plusieurs connexions Fibre et ADSL en Ille-et-Vilaine. Nos techniciens sont mobilisés sur le terrain pour résoudre cette panne au plus vite.\n\nNos équipes restent mobilisées afin de rétablir durablement le service sur toute la zone.\n\nBelle journée à vous 😊`
+                text: `Un incident réseau s'est déclaré sur votre secteur, affectant actuellement plusieurs connexions Fibre et ADSL en Ille-et-Vilaine. Nos techniciens sont mobilisés sur le terrain pour résoudre cette panne au plus vite.\n\nNos équipes restent mobilisées afin de rétablir durablement le service sur toute la zone.\n\n{{ATTENTE}}\n\nBelle journée à vous 😊`
             },
             {
                 cat: "2. 🛠️ Diagnostic & Dépannage Réseau Fixe (Fibre / xDSL)",
                 title: "DERCO : Estimation de délai",
                 expert: false,
-                text: `À ce stade, nous n'avons pas encore de communication définitive sur l'heure exacte de rétablissement. D'après les premiers retours terrain, le dépannage pourrait prendre jusqu'à [Durée/Date], mais il ne s'agit que d'une estimation prévisionnelle susceptible d'évoluer.\n\nNos équipes mettent tout en œuvre pour réparer le réseau Fibre au plus vite, je vous tiens informé de la suite des événements.\n\nBelle journée à vous 😊`
+                text: `À ce stade, nous n'avons pas encore de communication définitive sur l'heure exacte de rétablissement. D'après les premiers retours terrain, le dépannage pourrait prendre jusqu'à [Durée/Date], mais il ne s'agit que d'une estimation prévisionnelle susceptible d'évoluer.\n\nNos équipes mettent tout en œuvre pour réparer le réseau Fibre au plus vite, je vous tiens informé de la suite des événements.\n\n{{ATTENTE}}\n\nBelle journée à vous 😊`
             },
             {
                 cat: "2. 🛠️ Diagnostic & Dépannage Réseau Fixe (Fibre / xDSL)",
@@ -1713,6 +1713,7 @@ Belle journée à vous 😊`
             TEL_RESIL_FBX: '3244', TEL_RESIL_MOB: '3244', TEL_ARCHIVES: '08 92 13 51 61',
             PRIX_FIDELITE: '9,99', PRIX_FIDELITE_APRES: '15,99', NOM_5G: 'Forfait Free 5G+',
             ENQUETE: 'Suite à notre échange, vous recevrez prochainement une enquête de satisfaction (accessible directement depuis votre application Free, votre Espace Abonné dans la rubrique Assistance, ainsi que par e-mail). Elle porte sur la qualité de mon accompagnement (et non sur la situation rencontrée) : votre retour me sera très précieux ⭐',
+            ATTENTE: 'En attendant le rétablissement, voici de quoi rester connecté :\n* Si vous avez un forfait mobile avec de la data, vous pouvez activer le partage de connexion de votre smartphone pour connecter vos appareils en Wi-Fi.\n* Pour la télévision, vous pouvez regarder vos chaînes avec l’application Free TV sur votre smartphone ou votre tablette.',
             FIN: 'Belle journée à vous 😊'
         };
         const fx = t => t.replace(/\{\{(\w+)\}\}/g, (m, k) => FACTS[k] !== undefined ? FACTS[k] : m);
