@@ -641,6 +641,241 @@
         html[data-theme="trek"] .btn, html[data-theme="trek"] .pole-chip.active, html[data-theme="trek"] .theme-pill.active { background: #ff9900; color: #000; font-weight: 900; }
         html[data-theme="trek"] .btn-upsell { background: #cc99cc; color: #000; font-weight: 900; }
         html[data-theme="trek"] .section-title { color: #cc99cc; border-bottom: 3px solid #cc99cc; text-transform: uppercase; letter-spacing: 2px; }
+
+        /* =====================================================================
+           7. THÈME BATTLEFIELD 6 / BAD COMPANY (HUD TACTIQUE MILITAIRE)
+           ===================================================================== */
+        html[data-theme="bf"] {
+            --free-red: #ff6a00;
+            --free-red-glow: rgba(255, 106, 0, 0.48);
+            --free-red-hover: #ff8533;
+            --light-bg: #0a0d11;
+            --card-bg: rgba(16, 22, 28, 0.94);
+            --glass-bg: rgba(12, 17, 23, 0.9);
+            --dark: #e6eef5;
+            --muted: #7dd3fc;
+            --border-col: rgba(0, 212, 255, 0.25);
+            --expert-color: #00d4ff;
+            --expert-glow: rgba(0, 212, 255, 0.35);
+            --radius-card: 4px;
+            --radius-pill: 4px;
+            color-scheme: dark;
+        }
+        html[data-theme="bf"] body {
+            background-color: #0a0d11;
+            background-image:
+                radial-gradient(at 10% 0%, rgba(255, 106, 0, 0.16) 0px, transparent 48%),
+                radial-gradient(at 90% 10%, rgba(0, 212, 255, 0.14) 0px, transparent 48%),
+                repeating-linear-gradient(0deg, rgba(255,255,255,0.018) 0px, rgba(255,255,255,0.018) 1px, transparent 1px, transparent 4px),
+                linear-gradient(rgba(0, 212, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 4px, 40px 40px, 40px 40px;
+        }
+        html[data-theme="bf"] .free-topbar {
+            border-bottom: 2px solid #ff6a00;
+            box-shadow: 0 6px 26px rgba(255, 106, 0, 0.18);
+        }
+        html[data-theme="bf"] .brand h1 {
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 14px rgba(255, 106, 0, 0.55);
+        }
+        html[data-theme="bf"] .card {
+            border: 1px solid rgba(0, 212, 255, 0.26);
+            border-top: 3px solid #ff6a00;
+            box-shadow: inset 0 0 18px rgba(0, 212, 255, 0.04), 0 6px 20px rgba(0, 0, 0, 0.45);
+        }
+        html[data-theme="bf"] .card:hover {
+            border-color: #ff6a00;
+            box-shadow: 0 0 22px rgba(255, 106, 0, 0.28);
+        }
+        html[data-theme="bf"] .card.expert {
+            border-top: 3px solid #00d4ff;
+        }
+        html[data-theme="bf"] .card h2 {
+            color: #ff8c2e;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            font-size: 0.96rem;
+        }
+        html[data-theme="bf"] .card.expert h2 { color: #38bdf8; }
+        html[data-theme="bf"] textarea {
+            background: #070a0e;
+            color: #e2e8f0;
+            border-color: rgba(0, 212, 255, 0.22);
+        }
+        html[data-theme="bf"] .btn {
+            background: linear-gradient(135deg, #ff6a00 0%, #c2410c 100%);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+        html[data-theme="bf"] .btn-upsell {
+            background: #0f172a;
+            border: 1px solid #00d4ff;
+            color: #00d4ff;
+        }
+        html[data-theme="bf"] .section-title {
+            color: #ff6a00;
+            border-bottom: 2px solid #00d4ff;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* =====================================================================
+           8. THÈME XBOX SERIES X (NEXUS OBSIDIAN & NEON GREEN)
+           ===================================================================== */
+        html[data-theme="xbox"] {
+            --free-red: #107c10;
+            --free-red-glow: rgba(34, 197, 94, 0.45);
+            --free-red-hover: #22c55e;
+            --light-bg: #0a0c0a;
+            --card-bg: rgba(18, 22, 19, 0.94);
+            --glass-bg: rgba(14, 18, 15, 0.9);
+            --dark: #f0fdf4;
+            --muted: #86efac;
+            --border-col: rgba(34, 197, 94, 0.28);
+            --expert-color: #22d3ee;
+            --expert-glow: rgba(34, 211, 238, 0.32);
+            color-scheme: dark;
+        }
+        html[data-theme="xbox"] body {
+            background-color: #0a0c0a;
+            background-image:
+                radial-gradient(circle at 50% -10%, rgba(16, 124, 16, 0.38) 0px, transparent 52%),
+                radial-gradient(rgba(34, 197, 94, 0.08) 1.5px, transparent 1.5px);
+            background-size: 100% 100%, 22px 22px;
+        }
+        html[data-theme="xbox"] .free-logo-pill {
+            background: linear-gradient(135deg, #107c10 0%, #22c55e 100%);
+            box-shadow: 0 0 18px rgba(34, 197, 94, 0.55);
+        }
+        html[data-theme="xbox"] .brand h1 { color: #ffffff; }
+        html[data-theme="xbox"] .brand h1 span.accent { color: #4ade80; text-shadow: 0 0 14px rgba(74, 222, 128, 0.55); }
+        html[data-theme="xbox"] .card {
+            border-top: 4px solid #22c55e;
+            box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
+        }
+        html[data-theme="xbox"] .card:hover {
+            border-color: #4ade80;
+            box-shadow: 0 0 24px rgba(34, 197, 94, 0.32);
+        }
+        html[data-theme="xbox"] .card h2 { color: #4ade80; }
+        html[data-theme="xbox"] .card.expert h2 { color: #22d3ee; }
+        html[data-theme="xbox"] textarea {
+            background: #060806;
+            color: #ecfdf5;
+            border-color: rgba(34, 197, 94, 0.25);
+        }
+        html[data-theme="xbox"] .btn {
+            background: linear-gradient(135deg, #16a34a 0%, #107c10 100%);
+            box-shadow: 0 4px 14px rgba(34, 197, 94, 0.4);
+        }
+        html[data-theme="xbox"] .pole-chip.active,
+        html[data-theme="xbox"] .theme-pill.active {
+            background: #16a34a;
+            border-color: #4ade80;
+            color: #ffffff;
+            box-shadow: 0 0 14px rgba(34, 197, 94, 0.55);
+        }
+        html[data-theme="xbox"] .section-title {
+            color: #4ade80;
+            border-bottom-color: #16a34a;
+        }
+
+        /* =====================================================================
+           9. THÈME GAMER DE FOU (ESPORTS CYBER-RGB ANIMÉ)
+           ===================================================================== */
+        @keyframes rgbBorder {
+            0% { border-color: #ff007f; box-shadow: 0 0 18px rgba(255, 0, 127, 0.35); }
+            33% { border-color: #00f5ff; box-shadow: 0 0 18px rgba(0, 245, 255, 0.35); }
+            66% { border-color: #a855f7; box-shadow: 0 0 18px rgba(168, 85, 247, 0.35); }
+            100% { border-color: #ff007f; box-shadow: 0 0 18px rgba(255, 0, 127, 0.35); }
+        }
+        html[data-theme="gamer"] {
+            --free-red: #ff007f;
+            --free-red-glow: rgba(255, 0, 127, 0.52);
+            --free-red-hover: #ff3399;
+            --light-bg: #06040d;
+            --card-bg: rgba(14, 10, 28, 0.92);
+            --glass-bg: rgba(11, 7, 23, 0.88);
+            --dark: #f8fafc;
+            --muted: #00f5ff;
+            --border-col: rgba(168, 85, 247, 0.38);
+            --expert-color: #00f5ff;
+            --expert-glow: rgba(0, 245, 255, 0.45);
+            color-scheme: dark;
+        }
+        html[data-theme="gamer"] body {
+            background-color: #06040d;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(255, 0, 127, 0.22) 0px, transparent 48%),
+                radial-gradient(at 100% 0%, rgba(0, 245, 255, 0.20) 0px, transparent 48%),
+                radial-gradient(at 50% 100%, rgba(157, 0, 255, 0.22) 0px, transparent 52%),
+                linear-gradient(rgba(168, 85, 247, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 245, 255, 0.06) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+        }
+        html[data-theme="gamer"] .free-topbar,
+        html[data-theme="gamer"] .dyn-bar {
+            animation: rgbBorder 6s linear infinite;
+        }
+        html[data-theme="gamer"] .free-logo-pill {
+            background: linear-gradient(135deg, #ff007f 0%, #9d00ff 50%, #00f5ff 100%);
+            box-shadow: 0 0 20px rgba(255, 0, 127, 0.6);
+        }
+        html[data-theme="gamer"] .brand h1 {
+            background: linear-gradient(90deg, #ff007f, #a855f7, #00f5ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 0.5px;
+        }
+        html[data-theme="gamer"] .card {
+            border: 1px solid rgba(168, 85, 247, 0.42);
+            border-top: 4px solid #ff007f;
+            box-shadow: 0 8px 28px rgba(157, 0, 255, 0.16);
+        }
+        html[data-theme="gamer"] .card:hover {
+            border-color: #00f5ff;
+            box-shadow: 0 0 26px rgba(0, 245, 255, 0.35), 0 0 12px rgba(255, 0, 127, 0.25);
+        }
+        html[data-theme="gamer"] .card.expert {
+            border-top: 4px solid #00f5ff;
+        }
+        html[data-theme="gamer"] .card h2 {
+            color: #ff4da6;
+            text-shadow: 0 0 10px rgba(255, 0, 127, 0.35);
+        }
+        html[data-theme="gamer"] .card.expert h2 {
+            color: #00f5ff;
+            text-shadow: 0 0 10px rgba(0, 245, 255, 0.35);
+        }
+        html[data-theme="gamer"] textarea {
+            background: #05030b;
+            color: #f1f5f9;
+            border-color: rgba(168, 85, 247, 0.35);
+        }
+        html[data-theme="gamer"] .btn {
+            background: linear-gradient(135deg, #ff007f 0%, #9d00ff 100%);
+            box-shadow: 0 4px 16px rgba(255, 0, 127, 0.45);
+        }
+        html[data-theme="gamer"] .btn-upsell {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+            border: 1px solid #00f5ff;
+            color: #00f5ff;
+        }
+        html[data-theme="gamer"] .pole-chip.active,
+        html[data-theme="gamer"] .theme-pill.active {
+            background: linear-gradient(135deg, #ff007f 0%, #9d00ff 100%);
+            border-color: #00f5ff;
+            color: #ffffff;
+            box-shadow: 0 0 16px rgba(255, 0, 127, 0.55);
+        }
+        html[data-theme="gamer"] .section-title {
+            color: #00f5ff;
+            border-bottom: 2px solid #ff007f;
+            text-shadow: 0 0 10px rgba(0, 245, 255, 0.35);
+        }
     </style>
     <script>try{var t=JSON.parse(localStorage.getItem('fp_theme')||'null')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
@@ -662,6 +897,9 @@
             <button class="theme-pill" data-t="sw" onclick="applyTheme('sw')">⚔️ Star Wars</button>
             <button class="theme-pill" data-t="mando" onclick="applyTheme('mando')">🛡️ Mando</button>
             <button class="theme-pill" data-t="trek" onclick="applyTheme('trek')">🖖 Star Trek</button>
+            <button class="theme-pill" data-t="bf" onclick="applyTheme('bf')">🎖️ Battlefield</button>
+            <button class="theme-pill" data-t="xbox" onclick="applyTheme('xbox')">🎮 Xbox</button>
+            <button class="theme-pill" data-t="gamer" onclick="applyTheme('gamer')">👾 Gamer RGB</button>
         </div>
     </header>
 
@@ -952,7 +1190,7 @@
                 cat: "2. 🛠️ Diagnostic & Dépannage Réseau Fixe (Fibre / xDSL)",
                 title: "DERCO en cours (Panne collective secteur)",
                 expert: false,
-                text: `Un incident réseau s'est déclaré sur votre secteur, affectant actuellement plusieurs connexions Fibre et ADSL en Ille-et-Vilaine. Nos techniciens sont mobilisés sur le terrain pour résoudre cette panne au plus vite.\n\nNos équipes restent mobilisées afin de rétablir durablement le service sur toute la zone.\n\n{{ATTENTE}}\n\nBelle journée à vous 😊`
+                text: `Un incident réseau collectif est actuellement en cours sur votre secteur et impacte plusieurs lignes. Nos équipes techniques sont pleinement mobilisées pour rétablir vos services dans les meilleurs délais.\n\nAucune manipulation n'est nécessaire de votre côté pour le moment : votre connexion reviendra automatiquement dès la résolution de l'incident.\n\n{{ATTENTE}}\n\nBelle journée à vous 😊`
             },
             {
                 cat: "2. 🛠️ Diagnostic & Dépannage Réseau Fixe (Fibre / xDSL)",
@@ -964,7 +1202,7 @@
                 cat: "2. 🛠️ Diagnostic & Dépannage Réseau Fixe (Fibre / xDSL)",
                 title: "DERCO Résolu (Redémarrage requis)",
                 expert: false,
-                text: `En raison d'un grand nombre de sollicitations, je n'ai pas pu vous rappeler immédiatement et j'en suis navré. Un incident réseau collectif a eu lieu ce matin et nos équipes techniques ont rétabli la connexion globale 😊.\n\nS'il vous manque encore des services, je vous invite à redémarrer électriquement vos deux boîtiers en commençant par le Freebox Server (celui qui affiche l'heure), puis votre Player TV.\n\nNous nous excusons pour la gêne occasionnée. Bonne journée à vous !`
+                text: `Bonne nouvelle : l'incident réseau collectif qui impactait votre secteur est désormais résolu par nos équipes techniques 😊.\n\nSi vos services ne sont pas encore tous revenus automatiquement, je vous invite à redémarrer électriquement vos équipements en commençant par le Freebox Server (celui qui affiche l'heure), puis votre Player TV.\n\nNous vous présentons nos excuses pour la gêne occasionnée. Belle journée à vous 😊`
             },
             {
                 cat: "2. 🛠️ Diagnostic & Dépannage Réseau Fixe (Fibre / xDSL)",
@@ -1704,6 +1942,46 @@ Belle journée à vous 😊`
                 title: "Refus réévaluation indemnisation (Date d'ouverture ticket + Courrier Réclamation)",
                 expert: false,
                 text: `Je comprends votre déception face au montant de l'indemnisation annoncé au regard de la durée des désagréments subis.\n\nDans le cadre du traitement standard, le calcul des indemnisations se base strictement sur la date officielle d'ouverture du ticket d'incident dans nos outils : à mon niveau, il ne m'est pas possible de modifier ce montant.\n\nPour demander un réexamen exceptionnel de votre dossier, un courrier postal est obligatoire :\n* Destinataire : Free – Service Abonnés – 75371 Paris Cedex 08\n* À joindre : le formulaire de réclamation (téléchargeable depuis votre Espace Abonné), votre identifiant abonné, la date exacte du début des dysfonctionnements et le récapitulatif des faits.\n\nBelle journée à vous 😊`
+            },
+
+            // =========================================================================
+            // COMPLÉMENTS GÉNÉRIQUES (TERRAIN & RÉASSURANCE)
+            // =========================================================================
+            {
+                cat: "2. 🛠️ Diagnostic & Dépannage Réseau Fixe (Fibre / xDSL)",
+                title: "En attente de retour Opérateur d'Infrastructure (Orange / OI)",
+                expert: false,
+                text: `Suite à l'intervention planifiée le [Date], votre dossier est actuellement en attente d'un retour de l'opérateur d'infrastructure ([Orange / OI]).\n\nNous suivons l'avancement de près et je reviens vers vous dès réception des informations nécessaires pour la suite de votre raccordement.\n\nMerci pour votre patience et votre compréhension.\n\nBelle journée à vous 😊`
+            },
+            {
+                cat: "5. 📱 Univers Free Mobile (Réseau, SIM, Messagerie & Roaming)",
+                title: "Orientation support constructeur mobile (Ligne Free OK)",
+                expert: false,
+                text: `Suite aux vérifications de notre service technique mobile, votre ligne et les services réseau Free Mobile fonctionnent normalement : le dysfonctionnement provient directement de votre téléphone ([Constructeur]).\n\nJe vous invite à contacter directement le support officiel du constructeur :\n* Téléphone : [Numéro support]\n* Site d'assistance : [Lien support]\n\nPensez à vous munir du modèle exact et du numéro IMEI de votre appareil (accessible en composant *#06# sur votre clavier d'appel).\n\nBelle journée à vous 😊`
+            },
+            {
+                cat: "6. 🚀 Vie du Contrat, Déploiement Fibre & Ventes",
+                title: "Démarchage abusif d'un autre opérateur (Visite non mandatée)",
+                expert: false,
+                text: `Je vous rassure immédiatement : aucun technicien n'a été mandaté par Free pour ce passage à votre domicile. Il s'agit d'un démarchage abusif d'un opérateur concurrent cherchant à obtenir des informations sur votre installation ou à vous inciter à changer d'offre.\n\nVotre ligne Freebox fonctionne très bien et bénéficie déjà du débit maximum disponible. Veillez simplement à ne rien signer et à ne communiquer aucun identifiant ou code sans rendez-vous confirmé par Free.\n\nBelle journée à vous 😊`
+            },
+            {
+                cat: "6. 🚀 Vie du Contrat, Déploiement Fibre & Ventes",
+                title: "Collecte d'informations logement (Raccordement / Éligibilité)",
+                expert: false,
+                text: `Afin d'identifier précisément votre logement sur le réseau et faire avancer votre dossier de raccordement, pourriez-vous me communiquer ces quelques informations ?\n* L'adresse exacte et complète de votre logement ;\n* La date de votre emménagement ;\n* La présence éventuelle d'une ancienne ligne (téléphonique ou fibre) avant votre arrivée ;\n* Le nom du ou des anciens occupants (prédécesseurs) connus ;\n* Le nom et l'adresse du voisin le plus proche.\n\nDès réception de votre retour, je transmets ces éléments pour débloquer la suite de votre dossier !\n\nBelle journée à vous 😊`
+            },
+            {
+                cat: "7. 💳 Facturation, Litiges, Retours Matériel & Résiliation",
+                title: "Confirmation réactivation de ligne suite à règlement d'impayé",
+                expert: false,
+                text: `Je vous confirme que votre règlement a bien été pris en compte sur votre dossier et que la réactivation de vos services Internet et téléphonie est lancée.\n\nSi votre connexion n'est pas encore revenue automatiquement, je vous invite à redémarrer électriquement votre Freebox Server (débranchez l'alimentation quelques secondes puis rebranchez-la) afin qu'elle se resynchronise.\n\nTout est désormais en ordre sur votre abonnement. Belle journée à vous 😊`
+            },
+            {
+                cat: "7. 💳 Facturation, Litiges, Retours Matériel & Résiliation",
+                title: "Rassurance facturation avant activation (Frais 49 € non prélevés)",
+                expert: false,
+                text: `Je vous rassure tout de suite concernant la facturation : vous ne serez pas prélevé(e) des 49 € de frais de mise en service (ni de votre abonnement mensuel) tant que votre ligne Freebox n'est pas raccordée et activée.\n\nLa facturation ne démarre qu'à compter de la mise en service effective de vos équipements.\n\nJe reste vigilant sur le suivi de votre raccordement et reviens vers vous dès que possible.\n\nBelle journée à vous 😊`
             }
         ];
 
@@ -1729,7 +2007,7 @@ Belle journée à vous 😊`
             ['Créer ou réinitialiser son mot de passe','Réinitialisation du mot de passe déclenchée (Espace Abonné Freebox)']
         ];
         // Vocabulaire de recherche : synonymes (sans accents)
-        const SYN = { mdp:['mot de passe'], password:['mot de passe'], wifi:['wi-fi'], resil:['resiliation'], resilier:['resiliation'], box:['freebox'], backup:['box 4g'], coupure:['panne','incident'], panne:['incident','ticket'], facture:['facturation','paiement'], rib:['bancaire','iban'], sim:['esim','carte sim'], tv:['television','player'], debit:['speedtest'], lent:['debit','wi-fi'], rembourser:['remboursement','odr'], pin:['puk'], appli:['application'], app:['application'], mvv:['messagerie','vocale'], renvoi:['*21*','transfert'], boutique:['relais','agence'], alarme:['sim'], telco:['telecommande'], mac:['etiquette','swap'] };
+        const SYN = { mdp:['mot de passe'], password:['mot de passe'], wifi:['wi-fi'], resil:['resiliation'], resilier:['resiliation'], box:['freebox'], backup:['box 4g'], coupure:['panne','incident'], panne:['incident','ticket'], facture:['facturation','paiement'], rib:['bancaire','iban'], sim:['esim','carte sim'], tv:['television','player'], debit:['speedtest'], lent:['debit','wi-fi'], rembourser:['remboursement','odr'], pin:['puk'], appli:['application'], app:['application'], mvv:['messagerie','vocale'], renvoi:['*21*','transfert'], boutique:['relais','agence'], alarme:['sim'], telco:['telecommande'], mac:['etiquette','swap'], demarchage:['concurrent','abusif'], orange:['oi','infrastructure'], constructeur:['sav','imei'], impaye:['reactivation','reglement'], voisin:['predecesseur','logement'], '49':['activation','mise en service'] };
 
         const LS = {
             get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
@@ -1888,7 +2166,10 @@ Belle journée à vous 😊`
             ['niel', '💻 Niel 42', 'root@freebox:~# _ « 3615 ULLA -> Freebox -> École 42 : Born to code »'],
             ['sw', '⚔️ Star Wars', '⚔️ « Que la Fibre soit avec vous — Secteur Impérial Proxi »'],
             ['mando', '🛡️ Mando', '🛡️ « Telle est la Voie (This is the Way) — Forge Beskar Free Proxi »'],
-            ['trek', '🖖 Star Trek', '🖖 « LCARS Starfleet — Longue vie et prospérité à vos paquets IP »']
+            ['trek', '🖖 Star Trek', '🖖 « LCARS Starfleet — Longue vie et prospérité à vos paquets IP »'],
+            ['bf', '🎖️ Battlefield', '🎖️ « Escouade Proxi déployée — Objectif : 0 % de perte de paquets ! (Bad Company) »'],
+            ['xbox', '🎮 Xbox', '🎮 « 🏆 Succès déverrouillé (100G) : Ticket abonné résolu en 1 coup ! »'],
+            ['gamer', '👾 Gamer RGB', '👾 « ⚡ 8 Gbit/s · 1 ms de ping · Mode Tryhard RGB Proxi activé ! »']
         ];
         const NIEL_QUOTES = [
             '💡 « Il a Free, il a tout compris » — Sans engagement, prix juste.',
@@ -1896,7 +2177,10 @@ Belle journée à vous 😊`
             '💻 « De la Freebox V1 à la Freebox Ultra : l’ADN de l’innovation télécom. »',
             '📡 « 5G+ SA 3,5 GHz & Fibre 10G-EPON : la tech au service de l’abonné. »',
             '🛡️ « Telle est la Voie : diagnostic précis, réponse claire, zéro jargon inutile. »',
-            '🖖 « Journal de bord du Capitaine : tous les répéteurs Wi-Fi 7 sont opérationnels. »'
+            '🖖 « Journal de bord du Capitaine : tous les répéteurs Wi-Fi 7 sont opérationnels. »',
+            '🎖️ « Bad Company : même sous le feu des tickets, la fibre tient la ligne ! »',
+            '🎮 « 🏆 Succès déverrouillé (100G) : Ticket abonné résolu en 1 coup ! »',
+            '👾 « ⚡ 8 Gbit/s · 1 ms de ping · Mode Tryhard RGB Proxi activé ! »'
         ];
         let quoteIdx = 0;
         function nextNielQuote() {
@@ -1909,7 +2193,10 @@ Belle journée à vous 😊`
             niel: `<svg class="avatar" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="58" fill="#050806" stroke="#00ff66" stroke-width="2"/><text x="60" y="56" text-anchor="middle" fill="#00ff66" font-family="monospace" font-weight="900" font-size="30">&gt;42_</text><text x="60" y="78" text-anchor="middle" fill="#5eead4" font-family="monospace" font-weight="700" font-size="12">1337 FREE</text><rect x="34" y="90" width="52" height="15" rx="4" fill="#e1000f"/><text x="60" y="101" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="900" font-size="9">ILIAD</text></svg>`,
             sw: `<svg class="avatar" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="58" fill="#07090e"/><circle cx="60" cy="60" r="52" fill="none" stroke="#e1000f" stroke-width="1.5" stroke-dasharray="6 4"/><path d="M60 15 C32 15 20 38 17 70 L28 76 L32 52 C35 38 45 30 60 30 C75 30 85 38 88 52 L92 76 L103 70 C100 38 88 15 60 15 Z" fill="#1f242d" stroke="#475569"/><path d="M58 15 L62 15 L63 45 L57 45 Z" fill="#e1000f"/><path d="M30 50 L90 50 L85 86 L60 98 L35 86 Z" fill="#0f1319" stroke="#334155"/><path d="M35 55 Q46 50 54 57 Q46 64 35 59 Z" fill="#e1000f"/><path d="M85 55 Q74 50 66 57 Q74 64 85 59 Z" fill="#e1000f"/><polygon points="60,62 46,84 74,84" fill="#1e242d" stroke="#e1000f"/><rect x="34" y="96" width="52" height="15" rx="4" fill="#e1000f"/><text x="60" y="107" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="900" font-size="10">FREE</text></svg>`,
             mando: `<svg class="avatar" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="58" fill="#1c1917" stroke="#d97706" stroke-width="2"/><path d="M32 45 C32 22 88 22 88 45 L86 88 L68 96 L65 62 L55 62 L52 96 L34 88 Z" fill="#78716c" stroke="#fbbf24" stroke-width="1.5"/><path d="M36 48 L84 48 L82 56 L64 56 L64 92 L56 92 L56 56 L38 56 Z" fill="#090d16"/><rect x="32" y="96" width="56" height="15" rx="4" fill="#d97706"/><text x="60" y="107" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="900" font-size="9" letter-spacing="1">BESKAR</text></svg>`,
-            trek: `<svg class="avatar" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="58" fill="#080a12" stroke="#ff9900" stroke-width="2.5"/><ellipse cx="60" cy="62" rx="34" ry="20" fill="none" stroke="#99ccff" stroke-width="2"/><path d="M60 16 L84 92 L60 72 L36 92 Z" fill="#ff9900" stroke="#ffcc66" stroke-width="1.5"/><polygon points="60,34 65,48 55,48" fill="#080a12"/><rect x="32" y="96" width="56" height="15" rx="6" fill="#cc99cc"/><text x="60" y="107" text-anchor="middle" fill="#000" font-family="Arial" font-weight="900" font-size="9" letter-spacing="1.2">LCARS</text></svg>`
+            trek: `<svg class="avatar" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="58" fill="#080a12" stroke="#ff9900" stroke-width="2.5"/><ellipse cx="60" cy="62" rx="34" ry="20" fill="none" stroke="#99ccff" stroke-width="2"/><path d="M60 16 L84 92 L60 72 L36 92 Z" fill="#ff9900" stroke="#ffcc66" stroke-width="1.5"/><polygon points="60,34 65,48 55,48" fill="#080a12"/><rect x="32" y="96" width="56" height="15" rx="6" fill="#cc99cc"/><text x="60" y="107" text-anchor="middle" fill="#000" font-family="Arial" font-weight="900" font-size="9" letter-spacing="1.2">LCARS</text></svg>`,
+            bf: `<svg class="avatar" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="58" fill="#0c1117" stroke="#ff6a00" stroke-width="2.5"/><circle cx="60" cy="60" r="50" fill="none" stroke="#00d4ff" stroke-width="1.2" stroke-dasharray="10 6"/><rect x="52" y="18" width="16" height="10" rx="2" fill="#94a3b8"/><path d="M68 23 Q82 23 82 36" fill="none" stroke="#ff6a00" stroke-width="3"/><circle cx="60" cy="58" r="27" fill="#facc15" stroke="#ff6a00" stroke-width="2.5"/><circle cx="50" cy="52" r="3.8" fill="#0c1117"/><circle cx="70" cy="52" r="3.8" fill="#0c1117"/><path d="M46 64 Q60 77 74 64" fill="none" stroke="#0c1117" stroke-width="3.5" stroke-linecap="round"/><rect x="28" y="92" width="64" height="16" rx="2" fill="#ff6a00"/><text x="60" y="104" text-anchor="middle" fill="#0a0d11" font-family="Arial" font-weight="900" font-size="10" letter-spacing="1.2">BF6 · BC</text></svg>`,
+            xbox: `<svg class="avatar" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="58" fill="#0a0f0a" stroke="#22c55e" stroke-width="2.5"/><circle cx="60" cy="54" r="32" fill="#107c10" stroke="#4ade80" stroke-width="2"/><path d="M41 35 Q60 52 79 73" fill="none" stroke="#0a0f0a" stroke-width="7" stroke-linecap="round"/><path d="M79 35 Q60 52 41 73" fill="none" stroke="#0a0f0a" stroke-width="7" stroke-linecap="round"/><path d="M41 35 Q60 52 79 73" fill="none" stroke="#86efac" stroke-width="2" stroke-linecap="round"/><path d="M79 35 Q60 52 41 73" fill="none" stroke="#86efac" stroke-width="2" stroke-linecap="round"/><rect x="30" y="92" width="60" height="16" rx="8" fill="#16a34a"/><text x="60" y="103" text-anchor="middle" fill="#ffffff" font-family="Arial" font-weight="900" font-size="9.5" letter-spacing="1.5">XBOX</text></svg>`,
+            gamer: `<svg class="avatar" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="rgbG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ff007f"/><stop offset="50%" stop-color="#9d00ff"/><stop offset="100%" stop-color="#00f5ff"/></linearGradient></defs><circle cx="60" cy="60" r="58" fill="#070410" stroke="url(#rgbG)" stroke-width="3"/><rect x="26" y="42" width="68" height="36" rx="18" fill="#140c29" stroke="url(#rgbG)" stroke-width="2.5"/><path d="M43 54 V66 M37 60 H49" stroke="#00f5ff" stroke-width="3.5" stroke-linecap="round"/><circle cx="75" cy="55" r="3.2" fill="#ff007f"/><circle cx="82" cy="61" r="3.2" fill="#00f5ff"/><circle cx="69" cy="61" r="3.2" fill="#a855f7"/><circle cx="75" cy="67" r="3.2" fill="#22c55e"/><rect x="28" y="90" width="64" height="16" rx="8" fill="url(#rgbG)"/><text x="60" y="102" text-anchor="middle" fill="#ffffff" font-family="Arial" font-weight="900" font-size="9.5" letter-spacing="1.4">RGB PRO</text></svg>`
         };
         function applyTheme(t) {
             if (!THEMES.some(x => x[0] === t)) t = 'light';
@@ -1927,6 +2214,9 @@ Belle journée à vous 😊`
                 else if (t === 'sw') slot.innerHTML = AVATARS.sw;
                 else if (t === 'mando') slot.innerHTML = AVATARS.mando;
                 else if (t === 'trek') slot.innerHTML = AVATARS.trek;
+                else if (t === 'bf') slot.innerHTML = AVATARS.bf;
+                else if (t === 'xbox') slot.innerHTML = AVATARS.xbox;
+                else if (t === 'gamer') slot.innerHTML = AVATARS.gamer;
                 else slot.innerHTML = AVATARS.free;
             }
             LS.set('fp_theme', t);
