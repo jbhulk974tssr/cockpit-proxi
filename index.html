@@ -892,94 +892,86 @@
             0% { background-position: 0px 0px, 0px 0px, 0px 0px; }
             100% { background-position: 300px 600px, -200px 400px, 150px 300px; }
         }
+        /* ===== NOËL VADOR : neige, guirlande, bonnet, cannes à sucre ===== */
+        @keyframes xmasFallS { from { background-position: 0 -260px, 0 -260px, 0 -260px, 0 -260px; } to { background-position: 90px 780px, -70px 780px, 50px 780px, -40px 780px; } }
+        @keyframes xmasFallB { from { background-position: 0 -300px, 0 -300px, 0 -300px; } to { background-position: -150px 900px, 130px 900px, -90px 900px; } }
+        @keyframes xmasBlink { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+        @keyframes xmasBlink2 { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
         html[data-theme="vadorxmas"] {
-            --free-red: #e1000f;
-            --free-red-glow: rgba(225, 0, 15, 0.55);
-            --free-red-hover: #ff2a38;
-            --light-bg: #05080f;
-            --card-bg: rgba(14, 18, 28, 0.92);
-            --glass-bg: rgba(10, 14, 24, 0.88);
-            --dark: #f8fafc;
-            --muted: #fde047;
-            --border-col: rgba(250, 204, 21, 0.30);
-            --expert-color: #16a34a;
-            --expert-glow: rgba(22, 163, 74, 0.42);
+            --free-red: #e1000f; --free-red-glow: rgba(225, 0, 15, 0.55); --free-red-hover: #ff2a38;
+            --light-bg: #04070e; --card-bg: rgba(12, 17, 28, 0.93); --glass-bg: rgba(8, 12, 22, 0.9);
+            --dark: #f8fafc; --muted: #fde68a; --border-col: rgba(250, 204, 21, 0.30);
+            --expert-color: #22c55e; --expert-glow: rgba(34, 197, 94, 0.42);
             color-scheme: dark;
         }
         html[data-theme="vadorxmas"] body {
-            background-color: #05080f;
+            padding-top: 14px;
+            background-color: #04070e;
             background-image:
-                radial-gradient(at 15% 0%, rgba(225, 0, 15, 0.22) 0px, transparent 50%),
-                radial-gradient(at 85% 0%, rgba(22, 163, 74, 0.20) 0px, transparent 50%),
-                radial-gradient(at 50% 100%, rgba(250, 204, 21, 0.10) 0px, transparent 55%);
-            background-size: 100% 100%;
+                radial-gradient(ellipse at 12% 0%, rgba(225, 0, 15, 0.26) 0, transparent 52%),
+                radial-gradient(ellipse at 88% 0%, rgba(34, 197, 94, 0.22) 0, transparent 52%),
+                radial-gradient(ellipse at 50% 105%, rgba(250, 204, 21, 0.13) 0, transparent 58%),
+                radial-gradient(1px 1px at 30px 40px, #fff, transparent), radial-gradient(1px 1px at 150px 120px, #fde68a, transparent), radial-gradient(1.2px 1.2px at 90px 200px, #cfe3ff, transparent);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 220px 220px, 220px 220px, 220px 220px;
+            background-attachment: fixed;
         }
+        /* neige : petits flocons (::before) et gros flocons flous (::after), sans bloquer les clics */
         html[data-theme="vadorxmas"] body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 999;
-            opacity: 0.45;
+            content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 998; opacity: .85;
             background-image:
-                radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
-                radial-gradient(2.5px 2.5px at 140px 80px, #e2e8f0, transparent),
-                radial-gradient(1.5px 1.5px at 230px 150px, #fef08a, transparent);
-            background-size: 300px 300px, 200px 200px, 150px 150px;
-            animation: vadorSnow 18s linear infinite;
+                radial-gradient(2px 2px at 20px 30px, #fff, transparent), radial-gradient(2px 2px at 140px 80px, #e2e8f0, transparent),
+                radial-gradient(1.6px 1.6px at 230px 150px, #fef9c3, transparent), radial-gradient(2.2px 2.2px at 80px 210px, #fff, transparent);
+            background-size: 260px 260px, 210px 210px, 170px 170px, 300px 300px;
+            animation: xmasFallS 16s linear infinite;
         }
-        html[data-theme="vadorxmas"] .free-topbar {
-            border-bottom: 2px solid #facc15;
-            box-shadow: 0 8px 28px rgba(225, 0, 15, 0.22);
+        html[data-theme="vadorxmas"] body::after {
+            content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 999; opacity: .55;
+            background-image:
+                radial-gradient(5px 5px at 60px 80px, rgba(255,255,255,.95), transparent 70%),
+                radial-gradient(7px 7px at 200px 40px, rgba(255,255,255,.8), transparent 70%),
+                radial-gradient(4px 4px at 120px 220px, rgba(226,232,240,.9), transparent 70%);
+            background-size: 340px 340px, 420px 420px, 280px 280px;
+            animation: xmasFallB 9s linear infinite;
         }
-        html[data-theme="vadorxmas"] .free-logo-pill {
-            background: linear-gradient(135deg, #e1000f 0%, #991b1b 100%);
-            border: 1px solid #facc15;
-            box-shadow: 0 0 18px rgba(225, 0, 15, 0.65);
+        /* guirlande lumineuse en haut de page */
+        html[data-theme="vadorxmas"]::before {
+            content: ""; position: fixed; top: 0; left: 0; right: 0; height: 16px; z-index: 1000; pointer-events: none;
+            background:
+                radial-gradient(circle at 12px 9px, #ff3b3b 0 4.5px, transparent 5.5px) 0 0 / 160px 16px repeat-x,
+                radial-gradient(circle at 52px 9px, #22c55e 0 4.5px, transparent 5.5px) 0 0 / 160px 16px repeat-x,
+                radial-gradient(circle at 92px 9px, #facc15 0 4.5px, transparent 5.5px) 0 0 / 160px 16px repeat-x,
+                radial-gradient(circle at 132px 9px, #60a5fa 0 4.5px, transparent 5.5px) 0 0 / 160px 16px repeat-x,
+                linear-gradient(#0b1220, #0b1220) 0 3px / 100% 2px no-repeat;
+            filter: drop-shadow(0 0 5px rgba(255,255,255,.55));
+            animation: xmasBlink 1.8s ease-in-out infinite;
         }
-        html[data-theme="vadorxmas"] .brand h1 {
-            color: #facc15;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            text-shadow: 0 0 16px rgba(250, 204, 21, 0.45);
-        }
-        html[data-theme="vadorxmas"] .card {
-            border: 1px solid rgba(250, 204, 21, 0.28);
-            border-top: 4px solid #e1000f;
-            box-shadow: 0 6px 24px rgba(225, 0, 15, 0.14);
-        }
-        html[data-theme="vadorxmas"] .card:hover {
-            border-color: #facc15;
-            box-shadow: 0 0 24px rgba(225, 0, 15, 0.35), 0 0 12px rgba(250, 204, 21, 0.25);
-        }
-        html[data-theme="vadorxmas"] .card.expert {
-            border-top: 4px solid #16a34a;
-        }
-        html[data-theme="vadorxmas"] .card h2 {
-            color: #fef08a;
-        }
-        html[data-theme="vadorxmas"] .card.expert h2 {
-            color: #4ade80;
-        }
-        html[data-theme="vadorxmas"] textarea {
-            background: #070b14;
-            color: #f1f5f9;
-            border-color: rgba(250, 204, 21, 0.26);
-        }
-        html[data-theme="vadorxmas"] .pole-chip.active,
-        html[data-theme="vadorxmas"] .theme-pill.active {
-            background: linear-gradient(135deg, #e1000f 0%, #991b1b 100%);
-            border-color: #facc15;
-            color: #fef08a;
-            box-shadow: 0 0 14px rgba(225, 0, 15, 0.55);
-        }
-        html[data-theme="vadorxmas"] .section-title {
-            color: #facc15;
-            border-bottom: 2px solid #16a34a;
-            text-shadow: 0 0 10px rgba(250, 204, 21, 0.3);
+        html[data-theme="vadorxmas"] .free-topbar { border-bottom: 2px solid transparent; border-image: linear-gradient(90deg, #e1000f, #facc15, #22c55e, #facc15, #e1000f) 1; box-shadow: 0 8px 28px rgba(225,0,15,.22); }
+        html[data-theme="vadorxmas"] .free-logo-pill { background: linear-gradient(135deg, #e1000f 0%, #7f1d1d 100%); border: 1px solid #facc15; box-shadow: 0 0 18px rgba(225,0,15,.65); }
+        html[data-theme="vadorxmas"] .avatar { filter: drop-shadow(0 0 10px rgba(225,0,15,.7)); }
+        html[data-theme="vadorxmas"] .brand h1 { color: #facc15; text-transform: uppercase; letter-spacing: 1.5px; text-shadow: 0 0 16px rgba(250,204,21,.5); }
+        html[data-theme="vadorxmas"] .brand h1::after { content: " 🎄"; }
+        html[data-theme="vadorxmas"] .section-title { color: #facc15; border-bottom: 3px double #22c55e; text-shadow: 0 0 10px rgba(250,204,21,.3); }
+        html[data-theme="vadorxmas"] .section-title::before { content: "🎁 "; }
+        /* cartes : bandeau canne à sucre (rouge/blanc), vert/or pour les trames Expert */
+        html[data-theme="vadorxmas"] .card { position: relative; overflow: hidden; border: 1px solid rgba(250,204,21,.28); border-top: 1px solid rgba(250,204,21,.28); padding-top: 24px; box-shadow: 0 6px 24px rgba(225,0,15,.14); }
+        html[data-theme="vadorxmas"] .card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 7px; background: repeating-linear-gradient(135deg, #e1000f 0 9px, #f8fafc 9px 18px); }
+        html[data-theme="vadorxmas"] .card.expert { border-top: 1px solid rgba(34,197,94,.4); }
+        html[data-theme="vadorxmas"] .card.expert::before { background: repeating-linear-gradient(135deg, #16a34a 0 9px, #facc15 9px 18px); }
+        html[data-theme="vadorxmas"] .card:hover { border-color: #facc15; box-shadow: 0 0 24px rgba(225,0,15,.38), 0 0 12px rgba(250,204,21,.28); }
+        html[data-theme="vadorxmas"] .card h2 { color: #fef08a; }
+        html[data-theme="vadorxmas"] .card.expert h2 { color: #4ade80; }
+        html[data-theme="vadorxmas"] textarea { background: #060a13; color: #f1f5f9; border-color: rgba(250,204,21,.26); }
+        html[data-theme="vadorxmas"] textarea:focus, html[data-theme="vadorxmas"] .search-bar:focus, html[data-theme="vadorxmas"] .dyn-input:focus { border-color: #facc15; box-shadow: 0 0 12px rgba(250,204,21,.45); }
+        html[data-theme="vadorxmas"] .btn { background: linear-gradient(180deg, #ef1b2b 0%, #a30d14 100%); border: 1px solid #facc15; text-shadow: 0 1px 2px rgba(0,0,0,.5); box-shadow: 0 0 12px rgba(225,0,15,.6); }
+        html[data-theme="vadorxmas"] .btn:hover { background: linear-gradient(180deg, #ff3340 0%, #c1121f 100%); box-shadow: 0 0 18px rgba(255,42,56,.85); }
+        html[data-theme="vadorxmas"] .btn.copied { background: linear-gradient(180deg, #34d27b 0%, #15803d 100%); box-shadow: 0 0 14px rgba(34,197,94,.75); }
+        html[data-theme="vadorxmas"] .pole-chip.active, html[data-theme="vadorxmas"] .theme-pill.active { background: linear-gradient(135deg, #e1000f 0%, #7f1d1d 100%); border-color: #facc15; color: #fef08a; box-shadow: 0 0 14px rgba(225,0,15,.55); }
+        html[data-theme="vadorxmas"] .toast { background: #15803d; border: 1px solid #facc15; }
+        @media (prefers-reduced-motion: reduce) {
+            html[data-theme="vadorxmas"] body::before, html[data-theme="vadorxmas"] body::after, html[data-theme="vadorxmas"]::before { animation: none; }
         }
     </style>
-    <script>try{var t=JSON.parse(localStorage.getItem('fp_theme')||'null')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}</script>
+    <script>try{var t=JSON.parse(localStorage.getItem('fp_theme')||'null')||(new Date().getMonth()===11?'vadorxmas':(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
 
@@ -1847,6 +1839,12 @@
             },
             {
                 cat: "7. 💳 Facturation, Litiges, Retours Matériel & Résiliation",
+                title: "Demande de geste commercial complémentaire (Préjudices annexes & circuit réclamation)",
+                expert: false,
+                text: `Je comprends votre situation et je vous remercie d'avoir détaillé les désagréments rencontrés ([Préjudice : immobilisation, frais de déplacement…]).\n\nNotre service étant dédié à l'assistance technique et de proximité, nous n'avons pas la possibilité de transmettre directement des demandes commerciales ni d'accorder un geste supplémentaire pour les préjudices annexes.\n\nPour faire examiner votre demande, voici le circuit à suivre :\n* Dans un premier temps : le formulaire de réclamation de l'assistance Free, en joignant vos justificatifs.\n* Si la réponse ne vous satisfait pas : un courrier avec copie de vos justificatifs à FREE – SERVICE NATIONAL CONSOMMATEUR – 75371 Paris Cedex 08.\n\n{{ENQUETE_PREC}}\n\nBelle journée à vous 😊`
+            },
+            {
+                cat: "7. 💳 Facturation, Litiges, Retours Matériel & Résiliation",
                 title: "⭐ [Expert] Réclamation officielle par écrit, Recours SNC & Assurance Mobile",
                 expert: true,
                 text: `Sur l'assistance technique, nous n'avons pas accès aux gestes commerciaux ni aux dossiers de recouvrement. Toute réclamation officielle auprès de Free s'effectue par écrit par voie postale (LRAR conseillé) :\n\n1. Réclamation de 1er niveau (Formulaire officiel) :\n   * Depuis votre Espace Abonné, téléchargez et imprimez le formulaire de réclamation.\n   * Complétez-le avec votre identifiant, joignez vos justificatifs et envoyez-le à l'adresse indiquée : Free – Service Abonnés – 75371 Paris Cedex 08.\n2. Recours de 2nd niveau (Service National Consommateur) :\n   * Si la réponse du 1er niveau ne vous satisfait pas (ou sans réponse sous 2 mois), écrivez en joignant la copie des courriers déjà échangés à : FREE SERVICE NATIONAL CONSOMMATEUR – 75371 PARIS CEDEX 08.\n3. Médiateur des communications électroniques : Saisissable en ligne après épuisement de ces deux recours internes (ou sans réponse du SNC sous 1 mois).\n4. Assurance Mobile Free (AXA) : 1er niveau via le formulaire de réclamation en ligne (identifiant mobile + n° d'adhésion à 12 chiffres), ou 2nd niveau écrit à : AXA – Direction des Partenariats IARD – Service Réclamations – 313 Terrasses de l'Arche – 92727 Nanterre Cedex.\n\nBelle journée à vous 😊`
@@ -2096,6 +2094,7 @@ Belle journée à vous 😊`
             TEL_RESIL_FBX: '3244', TEL_RESIL_MOB: '3244', TEL_ARCHIVES: '08 92 13 51 61',
             PRIX_FIDELITE: '9,99', PRIX_FIDELITE_APRES: '15,99', NOM_5G: 'Forfait Free 5G+',
             ENQUETE: 'Suite à notre échange, vous recevrez prochainement une enquête de satisfaction (accessible directement depuis votre application Free, votre Espace Abonné dans la rubrique Assistance, ainsi que par e-mail). Elle porte sur la qualité de mon accompagnement (et non sur la situation rencontrée) : votre retour me sera très précieux ⭐',
+            ENQUETE_PREC: 'Une petite précision importante : si vous recevez une enquête de satisfaction à la clôture de notre échange, celle-ci évalue uniquement la qualité de mon accueil et de mon accompagnement technique sur votre dossier, et non la réponse commerciale de Free ni les aléas rencontrés lors de l’incident.',
             ATTENTE: 'En attendant le rétablissement, voici de quoi rester connecté :\n* Si vous avez un forfait mobile avec de la data, vous pouvez activer le partage de connexion de votre smartphone pour connecter vos appareils en Wi-Fi.\n* Pour la télévision, vous pouvez regarder vos chaînes avec l’application Free TV sur votre smartphone ou votre tablette.',
             DEDOMMAGEMENT: 'Suite à la résolution de votre incident, je viens de mettre en place une demande de dédommagement auprès de notre service dédié. Vous recevrez un retour de leur part directement par e-mail dès son traitement !',
             FIN: 'Belle journée à vous 😊'
@@ -2305,7 +2304,7 @@ Belle journée à vous 😊`
             bf: `<svg class="avatar" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="58" fill="#0c1117" stroke="#ff6a00" stroke-width="2.5"/><circle cx="60" cy="60" r="50" fill="none" stroke="#00d4ff" stroke-width="1.2" stroke-dasharray="10 6"/><rect x="52" y="18" width="16" height="10" rx="2" fill="#94a3b8"/><path d="M68 23 Q82 23 82 36" fill="none" stroke="#ff6a00" stroke-width="3"/><circle cx="60" cy="58" r="27" fill="#facc15" stroke="#ff6a00" stroke-width="2.5"/><circle cx="50" cy="52" r="3.8" fill="#0c1117"/><circle cx="70" cy="52" r="3.8" fill="#0c1117"/><path d="M46 64 Q60 77 74 64" fill="none" stroke="#0c1117" stroke-width="3.5" stroke-linecap="round"/><rect x="28" y="92" width="64" height="16" rx="2" fill="#ff6a00"/><text x="60" y="104" text-anchor="middle" fill="#0a0d11" font-family="Arial" font-weight="900" font-size="10" letter-spacing="1.2">BF6 · BC</text></svg>`,
             xbox: `<svg class="avatar" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="58" fill="#0a0f0a" stroke="#22c55e" stroke-width="2.5"/><circle cx="60" cy="54" r="32" fill="#107c10" stroke="#4ade80" stroke-width="2"/><path d="M41 35 Q60 52 79 73" fill="none" stroke="#0a0f0a" stroke-width="7" stroke-linecap="round"/><path d="M79 35 Q60 52 41 73" fill="none" stroke="#0a0f0a" stroke-width="7" stroke-linecap="round"/><path d="M41 35 Q60 52 79 73" fill="none" stroke="#86efac" stroke-width="2" stroke-linecap="round"/><path d="M79 35 Q60 52 41 73" fill="none" stroke="#86efac" stroke-width="2" stroke-linecap="round"/><rect x="30" y="92" width="60" height="16" rx="8" fill="#16a34a"/><text x="60" y="103" text-anchor="middle" fill="#ffffff" font-family="Arial" font-weight="900" font-size="9.5" letter-spacing="1.5">XBOX</text></svg>`,
             gamer: `<svg class="avatar" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="rgbG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ff007f"/><stop offset="50%" stop-color="#9d00ff"/><stop offset="100%" stop-color="#00f5ff"/></linearGradient></defs><circle cx="60" cy="60" r="58" fill="#070410" stroke="url(#rgbG)" stroke-width="3"/><rect x="26" y="42" width="68" height="36" rx="18" fill="#140c29" stroke="url(#rgbG)" stroke-width="2.5"/><path d="M43 54 V66 M37 60 H49" stroke="#00f5ff" stroke-width="3.5" stroke-linecap="round"/><circle cx="75" cy="55" r="3.2" fill="#ff007f"/><circle cx="82" cy="61" r="3.2" fill="#00f5ff"/><circle cx="69" cy="61" r="3.2" fill="#a855f7"/><circle cx="75" cy="67" r="3.2" fill="#22c55e"/><rect x="28" y="90" width="64" height="16" rx="8" fill="url(#rgbG)"/><text x="60" y="102" text-anchor="middle" fill="#ffffff" font-family="Arial" font-weight="900" font-size="9.5" letter-spacing="1.4">RGB PRO</text></svg>`,
-            vadorxmas: `<svg class="avatar" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="58" fill="#060911" stroke="#facc15" stroke-width="2.5"/><circle cx="60" cy="60" r="51" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="6 4"/><circle cx="24" cy="34" r="2" fill="#fff" opacity="0.8"/><circle cx="96" cy="42" r="2.2" fill="#fff" opacity="0.85"/><circle cx="28" cy="78" r="1.6" fill="#fef08a" opacity="0.8"/><path d="M60 28 C36 28 24 46 21 75 L31 80 L35 58 C38 46 47 39 60 39 C73 39 82 46 85 58 L89 80 L99 75 C96 46 84 28 60 28 Z" fill="#181c24" stroke="#475569"/><path d="M33 54 L87 54 L83 84 L60 95 L37 84 Z" fill="#0d1117" stroke="#334155"/><path d="M38 59 Q48 54 55 61 Q48 67 38 62 Z" fill="#e1000f"/><path d="M82 59 Q72 54 65 61 Q72 67 82 62 Z" fill="#e1000f"/><polygon points="60,65 48,83 72,83" fill="#1e242d" stroke="#e1000f"/><path d="M34 38 Q56 6 88 26 L78 40 Z" fill="#e1000f" stroke="#991b1b" stroke-width="1.2"/><rect x="30" y="34" width="56" height="10" rx="5" fill="#f8fafc"/><circle cx="91" cy="27" r="7" fill="#f8fafc"/><rect x="28" y="95" width="64" height="16" rx="8" fill="#16a34a" stroke="#facc15" stroke-width="1"/><text x="60" y="106" text-anchor="middle" fill="#ffffff" font-family="Arial" font-weight="900" font-size="9" letter-spacing="1">NOËL SITH</text></svg>`
+            vadorxmas: `<svg class="avatar" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="58" fill="#070b16" stroke="#facc15" stroke-width="2.5"/><circle cx="60" cy="60" r="51" fill="none" stroke="#22c55e" stroke-width="1.8" stroke-dasharray="6 4"/><circle cx="20" cy="38" r="2" fill="#fff" opacity=".85"/><circle cx="100" cy="46" r="2.2" fill="#fff" opacity=".9"/><circle cx="26" cy="82" r="1.7" fill="#fef08a" opacity=".85"/><circle cx="96" cy="86" r="1.5" fill="#fff" opacity=".8"/><path d="M60 30 C36 30 24 48 21 77 L31 82 L35 60 C38 48 47 41 60 41 C73 41 82 48 85 60 L89 82 L99 77 C96 48 84 30 60 30 Z" fill="#161a22" stroke="#475569"/><path d="M33 54 L87 54 L83 84 L60 95 L37 84 Z" fill="#0d1117" stroke="#334155"/><path d="M38 59 Q48 54 55 61 Q48 67 38 62 Z" fill="#e1000f"/><path d="M82 59 Q72 54 65 61 Q72 67 82 62 Z" fill="#e1000f"/><polygon points="60,65 48,83 72,83" fill="#1e242d" stroke="#e1000f"/><line x1="60" y1="67" x2="60" y2="82" stroke="#94a3b8" stroke-width="1.2"/><path d="M33 40 C36 16 60 6 80 12 C92 16 100 28 98 42 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.2"/><path d="M98 42 C102 54 98 62 92 66" fill="none" stroke="#dc2626" stroke-width="7" stroke-linecap="round"/><rect x="27" y="36" width="64" height="12" rx="6" fill="#f8fafc"/><circle cx="92" cy="68" r="7.5" fill="#f8fafc"/><rect x="28" y="95" width="64" height="16" rx="8" fill="#16a34a" stroke="#facc15" stroke-width="1"/><text x="60" y="106" text-anchor="middle" fill="#ffffff" font-family="Arial" font-weight="900" font-size="9" letter-spacing="1">NOËL SITH</text></svg>`
         };
         function applyTheme(t) {
             if (!THEMES.some(x => x[0] === t)) t = 'light';
