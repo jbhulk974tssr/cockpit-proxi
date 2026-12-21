@@ -1084,6 +1084,7 @@
     <div class="hint"><kbd>/</kbd> rechercher · <kbd>Entrée</kbd> copier le 1er résultat · <kbd>1</kbd>–<kbd>9</kbd> copier le n° affiché · <kbd>Échap</kbd> effacer · Le bouton <b>+ 🎁 Fidélité</b> ajoute automatiquement l'offre mobile 9,99 € avant la formule de fin</div>
 
     <div class="blocks"><b>Blocs :</b>
+        <button class="chip" onclick="document.getElementById('iaModal').classList.add('open');document.getElementById('iaNotes').focus()">🤖 Préparer pour Copilot</button>
         <button class="chip" onclick="copyBlock('ENQUETE')">📋 Enquête</button>
         <button class="chip" onclick="copyBlock('FIDELITE')">🎁 Fidélité</button>
         <button class="chip" onclick="copyBlock('DEDOMMAGEMENT')">💶 Dédommagement</button>
@@ -1159,6 +1160,19 @@
     <div class="modal-backdrop" id="qcModal" onclick="if(event.target===this)this.classList.remove('open')">
         <div class="modal-box" style="max-width:760px;max-height:85vh;overflow:auto"><h3>🔎 Contrôle qualité</h3><div id="qcBody"></div>
             <div style="text-align:right"><button class="btn-mini" onclick="document.getElementById('qcModal').classList.remove('open')">Fermer</button></div></div>
+    </div>
+
+    <div class="modal-backdrop" id="iaModal" onclick="if(event.target===this)this.classList.remove('open')">
+        <div class="modal-box">
+            <h3>🤖 Préparer pour Copilot</h3>
+            <p style="font-size:.85rem">Tape tes notes, sans donnée d'abonné, puis colle le résultat dans Copilot.</p>
+            <textarea id="iaNotes" aria-label="Notes à reformuler" style="height:150px;margin:0" placeholder="Ex : coupure depuis 3 jours, rdv technicien annulé"></textarea>
+            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px">
+                <button class="btn-mini" onclick="document.getElementById('iaModal').classList.remove('open')">Fermer</button>
+                <button class="btn-mini" onclick="document.getElementById('iaNotes').value=''">Vider</button>
+                <button class="btn-mini primary" onclick="copyIaPrompt()">Copier le prompt</button>
+            </div>
+        </div>
     </div>
 
     <!-- MODAL AJOUT DE NOUVELLE TRAME -->
@@ -2915,6 +2929,8 @@ Belle journée à vous 😊`
                 const add = document.getElementById('addModal');
                 if (qc && qc.classList.contains('open')) { qc.classList.remove('open'); return; }
                 if (add && add.classList.contains('open')) { closeAddModal(); return; }
+                const ia = document.getElementById('iaModal');
+                if (ia && ia.classList.contains('open')) { ia.classList.remove('open'); return; }
                 search.value = ''; search.blur(); renderCards();
             }
             else if (e.key === 'Enter' && document.activeElement === search) {
@@ -3015,5 +3031,34 @@ Belle journée à vous 😊`
             setInterval(updateClock, 1000);
         });
     </script>
+<script>
+const IA_PROMPT = `Tu es conseiller Free Proxi senior. Transforme mes notes en une réponse écrite prête à envoyer à un abonné Free.
+
+SORTIE : uniquement le texte à envoyer. Pas de « Bonjour », de clôture ni de signature (ajoutés par mes outils). Pas de gras ni de jargon.
+
+STYLE : professionnel, chaleureux, clair, rassurant, orienté solution. Corrige les fautes sans changer le sens.
+
+EXCUSES : simple demande, une prise en compte ; gêne, des excuses claires ; coupure prolongée, rendez-vous annulé, erreur de facturation ou relances, des excuses appuyées dès la première phrase, avec l'impact pour l'abonné et l'action engagée.
+
+STRUCTURE : excuses ou reconnaissance, explication, étapes numérotées si utile, prochaine étape.
+
+FIABILITÉ
+- Vérifie chaque tarif, frais, délai, procédure et lien sur assistance.free.fr et www.free.fr.
+- Ne donne un lien que si tu as consulté la page. Ne devine jamais une adresse.
+- N'invente rien et ne promets aucun geste ou délai que je n'ai pas indiqué.
+- Information non confirmée : [à vérifier : ...]. Information manquante : [à compléter : ...].
+- N'écris « après vérification » ou « comme convenu » que si je le précise.
+- Tiers : aucune information personnelle, seul le titulaire peut agir.
+
+MES NOTES :
+`;
+function copyIaPrompt() {
+    const notes = document.getElementById('iaNotes').value.trim();
+    if (!notes) return toast('Écris d\'abord tes notes');
+    if (/[^\s@]+@[^\s@]+\.\w+|(?:\+33|\b0)[\s.-]?[1-9](?:[\s.-]?\d{2}){4}\b|\bFR\d{2}(?:\s?[0-9A-Z]){11,}/i.test(notes))
+        return toast('Retire l\'e-mail, le numéro ou l\'IBAN avant de copier');
+    copyToClipboard(IA_PROMPT + notes, () => toast('Prompt copié : colle-le dans Copilot ✔'));
+}
+</script>
 </body>
 </html>
