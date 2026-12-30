@@ -2179,7 +2179,21 @@ Belle journée à vous 😊`
         function renderSoon() { clearTimeout(renderSoon.t); renderSoon.t = setTimeout(renderCards, 180); }
         const keyOf = m => m.cat + '|' + m.title;
 
+        const PROTECTED_NUMBERS_RE = /^(?:3244|3179|555|666|0805\s*92\s*3179|08\s*92\s*13\s*51\s*61|\+?33\s*6\s*95\s*000\s*900|\+?33\s*6\s*95\s*600\s*012|\+?33\s*6\s*53\s*600\s*011)/;
+
+        function maskPhone(str) {
+            if (!str) return str;
+            return str.replace(/(?:\+33[\s.-]?|0033[\s.-]?|0)([1-79])(?:[\s.-]?\d{2}){4}/g, (match, firstDigit, offset, full) => {
+                const digits = match.replace(/\D/g, '');
+                if (PROTECTED_NUMBERS_RE.test(match.trim()) || PROTECTED_NUMBERS_RE.test(digits)) return match;
+                if (/^\+33/.test(match)) return '+33 ' + firstDigit + ' XX XX XX XX';
+                if (/^0033/.test(match)) return '0033 ' + firstDigit + ' XX XX XX XX';
+                return '0' + firstDigit + ' XX XX XX XX';
+            });
+        }
+
         function copyToClipboard(text, onSuccess) {
+            text = maskPhone(text);
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(text)
                     .then(onSuccess)
@@ -2304,6 +2318,7 @@ Belle journée à vous 😊`
             const hello = document.getElementById('dynHello');
             if (name && hello && hello.checked) out = (timeMode() === 'evening' ? 'Bonsoir ' : 'Bonjour ') + name + ',\n\n' + out;
             out = applyHolidayClosing(out, title);
+            out = maskPhone(out);
             return out;
         }
 
@@ -2941,7 +2956,7 @@ Belle journée à vous 😊`
 
         let compParts = [];
         function copyRaw(txt) {
-            copyToClipboard(txt, () => toast('Copié dans le presse-papiers ✔'));
+            copyToClipboard(maskPhone(txt), () => toast('Copié dans le presse-papiers ✔'));
         }
         function toggleComposer(open) {
             const dock = document.getElementById('composerDock');
@@ -2965,7 +2980,7 @@ Belle journée à vous 😊`
                 return s;
             }).join('\n\n');
             const area = document.getElementById('composerArea');
-            if (area) area.value = adaptClosing(merged);
+            if (area) area.value = maskPhone(adaptClosing(merged));
             const cnt = document.getElementById('compCount');
             if (cnt) cnt.textContent = compParts.length;
         }
