@@ -971,7 +971,7 @@
             html[data-theme="vadorxmas"] body::before, html[data-theme="vadorxmas"] body::after, html[data-theme="vadorxmas"]::before { animation: none; }
         }
     </style>
-    <script>try{var t=JSON.parse(localStorage.getItem('fp_theme')||'null')||(new Date().getMonth()===11?'vadorxmas':(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));document.documentElement.dataset.theme=t;}catch(e){}</script>
+    <script>try{var t=JSON.parse(localStorage.getItem('fp_theme')||'null')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
 
@@ -1003,7 +1003,7 @@
             <div id="avatarSlot" onclick="cycleTheme()" style="cursor:pointer" title="Cliquez sur l'emblème pour changer d'univers"><svg class="avatar" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="58" fill="#e1000f"/><circle cx="60" cy="60" r="50" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 4" opacity="0.5"/><text x="60" y="68" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-style="italic" font-size="34" letter-spacing="-1">free</text><rect x="30" y="84" width="60" height="16" rx="8" fill="#111111"/><text x="60" y="95" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="800" font-size="9" letter-spacing="1.5">PROXI</text></svg></div>
             <div>
                 <h1 id="mainTitle">Cockpit Réponses Rapides <span class="accent">Free Proxi</span></h1>
-                <p id="subTitle">7 Pôles Relation Client · Assembleur Multi-Trames · Procédures Officielles Vérifiées (12/2026)</p>
+                <p id="subTitle">7 Pôles Relation Client · Assembleur Multi-Trames · Procédures Officielles Vérifiées (01/2027)</p>
             </div>
         </div>
         <div class="hud-stats">
@@ -1032,11 +1032,11 @@
             </select>
         </div>
         <div class="dyn-group">
-            <span>🎄 Fêtes :</span>
+            <span>✨ Vœux :</span>
             <select id="dynFetes" class="dyn-select" onchange="saveFetesMode()" title="Auto : chaleureux sur les dossiers classiques, sobre sans émoji sur les dossiers sensibles (litiges, impayés, retards…), ignoré sur les messages d'attente ou d'orientation.">
                 <option value="auto">✨ Auto (adapté au dossier)</option>
-                <option value="proches">🎄 Chaleureux (vos proches)</option>
-                <option value="famille">👨‍👩‍👧 Famille (formulation corrigée)</option>
+                <option value="proches">🎉 Chaleureux (vos proches)</option>
+                <option value="famille">👨‍👩‍👧 Famille</option>
                 <option value="sobre">🕊️ Sobre (sans émoji)</option>
                 <option value="off">🚫 Désactivé</option>
             </select>
@@ -1089,7 +1089,7 @@
         <button class="chip" onclick="copyBlock('FIDELITE')">🎁 Fidélité</button>
         <button class="chip" onclick="copyBlock('DEDOMMAGEMENT')">💶 Dédommagement</button>
         <button class="chip" onclick="copyBlock('FIN')">👋 Formule de fin</button>
-        <button class="chip" onclick="copyBlock('FETES')" title="Copie les vœux de fin d'année selon le style sélectionné ci-dessus">🎄 Fêtes</button>
+        <button class="chip" onclick="copyBlock('FETES')" title="Copie les vœux 2027 selon le style sélectionné ci-dessus">✨ Vœux 2027</button>
     </div>
     <div class="blocks" id="recentBar"></div>
     <details class="tools"><summary>🧰 Outils</summary>
@@ -2129,6 +2129,46 @@ Belle journée à vous 😊`
                 title: "Rassurance facturation avant activation (Frais 49 € non prélevés)",
                 expert: false,
                 text: `Je vous rassure tout de suite concernant la facturation : vous ne serez pas prélevé(e) des 49 € de frais de mise en service (ni de votre abonnement mensuel) tant que votre ligne Freebox n'est pas raccordée et activée.\n\nLa facturation ne démarre qu'à compter de la mise en service effective de vos équipements.\n\nJe reste vigilant sur le suivi de votre raccordement et reviens vers vous dès que possible.\n\nBelle journée à vous 😊`
+            },
+
+            // =========================================================================
+            // AJOUTS 01/2027 (REDÉMARRAGE, PLAYER POP, WI-FI/RÉPÉTEUR, ANDROID/IPHONE, SIM)
+            // =========================================================================
+            {
+                cat: "2. 🛠️ Diagnostic & Dépannage Réseau Fixe (Fibre / xDSL)",
+                title: "⭐ [Expert] Redémarrage électrique complet (Server, Répéteur & Player Pop)",
+                expert: true,
+                text: `Pour appliquer une mise à jour en attente et resynchroniser l'ensemble de votre installation, effectuez un redémarrage électrique complet dans cet ordre :\n\n1. Freebox Server (box Internet) : débranchez l'alimentation électrique pendant 30 secondes, rebranchez-la et patientez jusqu'au retour de l'heure/connexion (si un répéteur Wi-Fi est présent, rebranchez-le ensuite).\n2. Player Pop (boîtier TV) : débranchez l'alimentation électrique pendant 30 secondes, puis rebranchez-la et attendez le chargement complet de l'interface.\n3. Contrôle : vérifiez l'affichage de l'heure sur le Server et l'accès aux chaînes sur le Player.\n\nSi le Player reste non joignable ou instable après ce cycle, indiquez-le-moi pour passer à une réinstallation complète.\n\nBonne journée 😊`
+            },
+            {
+                cat: "3. 📶 Débit, Wi-Fi & Écosystème Local (LAN)",
+                title: "⭐ [Expert] Optimisation Wi-Fi & Répéteur (Placement, bandes & reset)",
+                expert: true,
+                text: `Pour stabiliser votre Wi-Fi et tirer le meilleur parti de votre répéteur :\n\n1. Placement : installez le Server en hauteur et dégagé, et placez le répéteur à mi-chemin (pièce tampon, sans obstacle métallique ni micro-ondes).\n2. Liaison & bandes : vérifiez dans l'application Free l'état du répéteur (privilégiez le filaire/Ethernet si possible) et séparez les bandes 2,4 GHz (portée) / 5 GHz / 6 GHz (débit) si un appareil accroche mal.\n3. Redémarrage / Reset répéteur : débranchez-le 30 s ; si le voyant reste rouge clignotant, maintenez Reset au rebranchement jusqu'au changement de voyant, puis réassociez-le via l'application Free.\n\nBonne journée 😊`
+            },
+            {
+                cat: "4. 📺 Télévision, Player & Services SVOD",
+                title: "⭐ [Expert] Réinstaller / Réinitialiser le Player Pop (Menu & sans accès menu)",
+                expert: true,
+                text: `Si le Player Pop reste bloqué ou non joignable après un redémarrage électrique, une réinitialisation complète (réinstallation du système) permet de repartir sur une base saine. ⚠️ Cette opération efface les comptes et applications installées.\n\nMéthode 1 — Depuis l'interface (si accessible) :\n1. Paramètres (engrenage en haut à droite) > Préférences relatives à l'appareil > Réinitialiser > Rétablir la configuration d'usine.\n2. Validez et laissez le boîtier redémarrer jusqu'à l'assistant de configuration.\n\nMéthode 2 — Sans accès aux menus (touche Reset matérielle) :\n1. Débranchez l'alimentation électrique du Player Pop pendant 30 secondes.\n2. Maintenez le petit bouton Reset enfoncé tout en rebranchant l'alimentation, puis gardez-le appuyé jusqu'à l'apparition du menu de récupération à l'écran.\n3. Validez la réinitialisation usine, reconfigurez le réseau (Ethernet ou Wi-Fi), vos comptes et réassociez la télécommande si nécessaire.\n\nBonne journée 😊`
+            },
+            {
+                cat: "5. 📱 Univers Free Mobile (Réseau, SIM, Messagerie & Roaming)",
+                title: "⭐ [Expert] Réglages réseau Android par marque (Samsung, Pixel, Xiaomi, OnePlus)",
+                expert: true,
+                text: `Avant de toucher aux menus, activez Mode Avion 15 s puis coupez-le, et vérifiez que Données mobiles + Itinérance (si étranger) sont actives :\n\n* Samsung (One UI) : Paramètres > Connexions > Réseaux mobiles (Mode réseau, Opérateurs réseau, Noms des points d'accès) ; Réinitialisation : Gestion globale > Réinitialisation > Réinitialiser les paramètres réseau.\n* Google Pixel : Paramètres > Réseau et Internet > SIMs > sélectionner la ligne Free (Appels Wi-Fi, Sélection auto, APN) ; Réinitialisation : Système > Options de réinitialisation > Réinitialiser le Bluetooth et le Wi-Fi / Mobile.\n* Xiaomi / Redmi / POCO : Paramètres > Cartes SIM et réseaux mobiles > SIM Free (APN, Type de réseau préféré) ; Réinitialisation : Paramètres supplémentaires > Sauvegarder et réinitialiser > Réinitialiser les paramètres Wi-Fi, réseaux mobiles et Bluetooth.\n* OnePlus / Oppo / Realme : Paramètres > Réseau mobile (ou Connexion et partage) > SIM Free > Noms des points d'accès ; Réinitialisation : Paramètres supplémentaires > Sauvegarder et réinitialiser > Réinitialiser les paramètres réseau.\n\nBonne journée 😊`
+            },
+            {
+                cat: "5. 📱 Univers Free Mobile (Réseau, SIM, Messagerie & Roaming)",
+                title: "⭐ [Expert] Réglages réseau iPhone (SIM physique, eSIM & réinitialisation)",
+                expert: true,
+                text: `Pour débloquer une ligne Free Mobile sur iPhone :\n\n1. Vérifications rapides : Réglages > Données cellulaires > vérifier que la ligne Free est activée, Données cellulaires ON, Appels Wi-Fi selon besoin.\n2. SIM physique vs eSIM : en cas de double ligne (SIM + eSIM), vérifiez quelle ligne est définie par défaut pour Données cellulaires et Appels ; pour basculer vers eSIM, commandez-la dans l'Espace Abonné Mobile puis scannez le QR code en Wi-Fi.\n3. Réseau : désactivez Sélection auto pour tester le réseau puis revenez en Automatique ; si besoin, Réglages > Général > Transférer ou réinitialiser l'iPhone > Réinitialiser > Réinitialiser les réglages réseau.\n\nBonne journée 😊`
+            },
+            {
+                cat: "5. 📱 Univers Free Mobile (Réseau, SIM, Messagerie & Roaming)",
+                title: "⭐ [Expert] Test croisé SIM / eSIM & diagnostic panne (Ligne vs Mobile)",
+                expert: true,
+                text: `Pour isoler si la panne vient de la carte SIM, du téléphone ou du réseau :\n\n1. SIM physique : testez votre SIM Free dans un second téléphone compatible (et une autre SIM dans le vôtre). Si la SIM échoue partout -> défaut SIM/ligne ; si seul votre mobile échoue -> défaut appareil/paramètres.\n2. eSIM : une eSIM ne se déplace pas d'un mobile à l'autre ; vérifiez l'activation dans l'Espace Abonné Mobile, testez un autre réseau/Wi-Fi et, si le souci persiste, demandez une réémission/renouvellement de profil eSIM.\n3. Suite : précisez-moi le résultat du test (barres, appels, SMS, data) pour la suite.\n\nBonne journée 😊`
             }
         ];
 
@@ -2141,10 +2181,10 @@ Belle journée à vous 😊`
             ENQUETE_PREC: 'Une petite précision importante : si vous recevez une enquête de satisfaction à la clôture de notre échange, celle-ci évalue uniquement la qualité de mon accueil et de mon accompagnement technique sur votre dossier, et non la réponse commerciale de Free ni les aléas rencontrés lors de l’incident.',
             ATTENTE: 'En attendant le rétablissement, voici de quoi rester connecté :\n* Si vous avez un forfait mobile avec de la data, vous pouvez activer le partage de connexion de votre smartphone pour connecter vos appareils en Wi-Fi.\n* Pour la télévision, vous pouvez regarder vos chaînes avec l’application Free TV sur votre smartphone ou votre tablette.',
             DEDOMMAGEMENT: 'Suite à la résolution de votre incident, je viens de mettre en place une demande de dédommagement auprès de notre service dédié. Vous recevrez un retour de leur part directement par e-mail dès son traitement !',
-            FETES: "Très belles fêtes de fin d'année à vous et à vos proches 🎄",
-            FETES_PROCHES: "Très belles fêtes de fin d'année à vous et à vos proches 🎄",
-            FETES_FAMILLE: "Très belles fêtes de fin d'année à vous et à votre famille 🎄",
-            FETES_SOBRE: "Je vous souhaite de belles fêtes de fin d'année.",
+            FETES: "Meilleurs vœux pour 2027 à vous et à vos proches ✨",
+            FETES_PROCHES: "Meilleurs vœux pour 2027 à vous et à vos proches ✨",
+            FETES_FAMILLE: "Meilleurs vœux pour 2027 à vous et à votre famille ✨",
+            FETES_SOBRE: "Je vous présente mes meilleurs vœux pour 2027.",
             FIN: "Belle journée à vous 😊"
         };
         const fx = t => t.replace(/\{\{(\w+)\}\}/g, (m, k) => FACTS[k] !== undefined ? FACTS[k] : m);
@@ -2248,18 +2288,18 @@ Belle journée à vous 😊`
             return 'proches';
         }
         function holidayTail(style, isTres) {
-            if (style === 'sobre') return 'belles fêtes de fin d’année.';
-            const adj = isTres ? 'belles' : 'très belles';
+            if (style === 'sobre') return 'je vous présente mes meilleurs vœux pour 2027.';
+            const adj = isTres ? 'meilleurs' : 'très meilleurs';
             return style === 'famille'
-                ? adj + ' fêtes de fin d’année à vous et à votre famille 🎄'
-                : adj + ' fêtes de fin d’année à vous et à vos proches 🎄';
+                ? 'tous mes ' + adj + ' vœux pour 2027 à vous et à votre famille ✨'
+                : 'tous mes ' + adj + ' vœux pour 2027 à vous et à vos proches ✨';
         }
         function standaloneFetes(style) {
             if (style === 'sobre') return FACTS.FETES_SOBRE;
             return style === 'famille' ? FACTS.FETES_FAMILLE : FACTS.FETES_PROCHES;
         }
         function applyHolidayClosing(out, title) {
-            if (/fêtes de fin d['’]année/i.test(out)) return out;
+            if (/vœux pour 2027|meilleurs vœux|fêtes de fin d['’]année/i.test(out)) return out;
             const style = resolveFetesStyle(title, out);
             if (style === 'off') return out;
             const trimmed = out.trimEnd();
@@ -2273,14 +2313,14 @@ Belle journée à vous 😊`
                 if (noun === 'week-end') lead = isTres ? 'Très bon week-end' : (rawAdj.startsWith('excel') ? 'Excellent week-end' : 'Bon week-end');
                 else if (noun === 'soirée') lead = isTres ? 'Très bonne soirée' : (rawAdj.startsWith('excel') ? 'Excellente soirée' : 'Bonne soirée');
                 else lead = isTres ? 'Très bonne journée' : (rawAdj.startsWith('excel') ? 'Excellente journée' : 'Bonne journée');
-                return trimmed.slice(0, m.index) + lead + ', et ' + holidayTail(style, isTres);
+                return trimmed.slice(0, m.index) + lead + (style === 'sobre' ? '. ' : ', et ') + holidayTail(style, isTres);
             }
             if (/Bon voyage\s*!\s*[😊☀️🌙🎉]*$/i.test(trimmed)) {
-                return trimmed.replace(/Bon voyage\s*!\s*[😊☀️🌙🎉]*$/i, 'Bon voyage, et ' + holidayTail(style, false));
+                return trimmed.replace(/Bon voyage\s*!\s*[😊☀️🌙🎉]*$/i, 'Bon voyage' + (style === 'sobre' ? '. ' : ', et ') + holidayTail(style, false));
             }
             if (/Merci de votre confiance\s*!$/i.test(trimmed)) {
                 return trimmed.replace(/Merci de votre confiance\s*!$/i, style === 'sobre'
-                    ? 'Merci de votre confiance. Belles fêtes de fin d’année.'
+                    ? 'Merci de votre confiance. Je vous présente mes meilleurs vœux pour 2027.'
                     : 'Merci de votre confiance, et ' + holidayTail(style, false));
             }
             if (/Dans l['’]attente de votre retour,\s*$/i.test(trimmed)) {
@@ -2641,7 +2681,7 @@ Belle journée à vous 😊`
                 if (VERIFIED.some(v => m.title.includes(v))) {
                     const ok = document.createElement('span');
                     ok.className = 'badge-ok';
-                    ok.textContent = '✔ Vérifié 11/2026';
+                    ok.textContent = '✔ Vérifié 01/2027';
                     ok.title = 'Recoupé avec assistance.free.fr / www.free.fr';
                     rightBox.appendChild(ok);
                 }
